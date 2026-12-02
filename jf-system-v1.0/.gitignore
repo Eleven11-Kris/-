@@ -1,0 +1,13 @@
+# 蒸馏中间产物（585MB，使用时不需要）
+distill-output/
+
+# 测试项目
+test-project/
+
+# macOS
+.DS_Store
+__pycache__/
+*.pyc
+
+# 打包文件
+jf-system-*.tar.gz

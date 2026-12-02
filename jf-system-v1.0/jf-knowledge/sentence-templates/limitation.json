@@ -1,0 +1,23 @@
+{
+  "source_section": "Conclusion",
+  "paper_count": 81,
+  "mean_length": 29.2,
+  "std_length": 37.2,
+  "top_openers": {
+    "The": 1185,
+    "In": 346,
+    "This": 253,
+    "We": 224,
+    "For": 185,
+    "To": 86,
+    "However,": 85,
+    "As": 77,
+    "Thus,": 65,
+    "It": 58,
+    "These": 57,
+    "Panel": 56,
+    "I": 55,
+    "If": 55,
+    "Summary": 50
+  }
+}

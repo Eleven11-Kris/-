@@ -1,0 +1,22 @@
+# 核心依赖
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+python-multipart>=0.0.9
+
+# 计量与数据
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+statsmodels>=0.14
+linearmodels>=6.0
+openpyxl>=3.1
+
+# 文档导出（Word 初稿）。缺它时服务仍能启动，只是导出会提示安装
+python-docx>=1.1
+
+# 课件解析：PDF 需要它；pptx 用标准库直接读，不需要 python-pptx
+pypdf>=4.0
+
+# 测试
+pytest>=8.0

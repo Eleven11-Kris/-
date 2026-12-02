@@ -1,0 +1,14 @@
+.venv
+_scratch
+data
+.env
+.git
+.gitignore
+.trae
+.vscode
+__pycache__
+*.pyc
+.pytest_cache
+tests
+pack.sh
+*.md

@@ -1,0 +1,23 @@
+{
+  "source_section": "Introduction",
+  "paper_count": 15,
+  "mean_length": 23.3,
+  "std_length": 24.7,
+  "top_openers": {
+    "The": 298,
+    "I": 256,
+    "We": 88,
+    "Miller,": 86,
+    "In": 85,
+    "For": 56,
+    "This": 54,
+    "It": 42,
+    "A": 29,
+    "However,": 28,
+    "If": 28,
+    "All": 27,
+    "Please": 26,
+    "I..": 22,
+    "You": 20
+  }
+}

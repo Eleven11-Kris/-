@@ -1,0 +1,451 @@
+{
+  "source_section": "Introduction",
+  "paper_count": 15,
+  "mean_length": 23.3,
+  "std_length": 24.7,
+  "top_openers": {
+    "The": 298,
+    "I": 256,
+    "We": 88,
+    "Miller,": 86,
+    "In": 85,
+    "For": 56,
+    "This": 54,
+    "It": 42,
+    "A": 29,
+    "However,": 28,
+    "If": 28,
+    "All": 27,
+    "Please": 26,
+    "I..": 22,
+    "You": 20
+  },
+  "opening_strategies": {
+    "all_caps_stylized_fact": {
+      "count": 19,
+      "proportion": 0.388,
+      "description": "Opens with a bold, declarative factual statement (rendered in small caps per JF convention) that establishes a widely recognized empirical fact, literature position, or definition, then pivots to identify a gap or open question. This is the single most common JF opening strategy, appearing in nearly 40% of papers.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12030",
+          "text": "THE TYPICAL SURVIVORSHIP BIAS argument starts from the observation that mutual funds often disappear following poor performance."
+        },
+        {
+          "paper_id": "2013_jofi.12096",
+          "text": "FUTURES CONTRACTS ARE ZERO-COST securities, that is, they do not require an initial investment."
+        },
+        {
+          "paper_id": "2013_jofi.12040",
+          "text": "AN EXTENSIVE LITERATURE SHOWS that countries with legal systems providing strong protections for outside investors have larger, more accessible, and more developed stock markets (e.g., La Porta, Lopez-de-Silanes, and Shleifer (LLS; 2006, 2008))."
+        },
+        {
+          "paper_id": "2013_jofi.12122",
+          "text": "A GROWING BODY OF evidence shows that industry characteristics affect many firm decisions, including financial policy (MacKay and Phillips (2005)), internal capital markets (Lamont (1997)), and corporate governance (Giroud and Mueller (2010))."
+        },
+        {
+          "paper_id": "2013_jofi.12136",
+          "text": "TECHNOLOGICAL INNOVATION IS A KEY determinant of economic growth. In many cases, technological innovation affects aggregate output and consumption only to the extent that it is implemented through the formation of new capital stock."
+        }
+      ]
+    },
+    "historical_arc": {
+      "count": 9,
+      "proportion": 0.184,
+      "description": "Opens by situating the topic within a temporal narrative, tracing how a literature, market, or phenomenon has evolved over time. Often uses phrases like 'Over the past three decades...', 'Since the seminal work of...', or references a historical watershed event. Common in papers introducing new data sources or revisiting classic questions with new evidence.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12109",
+          "text": "THE RELATION BETWEEN INFORMATION and stock prices is central to finance, dating back to at least Fama et al. (1969). Key to this relation is the financial media, which serves as the main channel through which information is disseminated to investors."
+        },
+        {
+          "paper_id": "2013_jofi.12126",
+          "text": "OVER THE PAST 20 years, economists have accumulated a large amount of evidence on how individual investors manage their financial portfolios over time. Some of this evidence is puzzling, in the sense that it is hard to reconcile with the simplest models of rational trading (Barberis and Thaler (2003), Campbell (2006))."
+        },
+        {
+          "paper_id": "2013_jofi.12023",
+          "text": "SINCE THE MID-1980S, BANKS have moved an increasing volume of assets off their balance sheets and funded them through asset-backed commercial paper (ABCP) programs, bankruptcy-remote 'paper companies' that issue short-term debt in the commercial paper market."
+        },
+        {
+          "paper_id": "2013_jofi.12020",
+          "text": "THE SEMINAL PAPER BY La Porta et al. (1998; henceforth LLSV) titled 'Law and Finance' and subsequent literature link creditor rights with financial development by documenting a positive correlation between an index of creditor rights and the size of credit markets in cross-country regressions."
+        },
+        {
+          "paper_id": "2013_jofi.12132",
+          "text": "SINCE THE SEMINAL WORK of Berle and Means (1932), it has been widely held that one of the most important contractual rights that shareholders have is the right to vote in corporate elections."
+        }
+      ]
+    },
+    "concrete_anecdote": {
+      "count": 4,
+      "proportion": 0.082,
+      "description": "Opens with a specific event, news quotation, practitioner statement, or real-world example that grounds the research question in a recognizable moment. Often uses epigraphs (indented quotes before the Introduction proper). Creates immediate engagement and signals policy or practical relevance.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12056",
+          "text": "A FEDERAL RESERVE SURVEY earlier this year found that about one-third of U.S. banks have tightened their standards on loans they make to businesses of all sizes. And about 45% of banks told the Fed that they are charging more for credit lines to large and midsize companies. Banks such as Citigroup Inc., which has been battered by billions of dollars in write-downs and other losses, are especially likely to play hardball, resisting pleas for more credit or pushing borrowers to pay more for loan modifications. \u2014The Wall Street Journal, March 8, 2008"
+        },
+        {
+          "paper_id": "2013_jofi.12057",
+          "text": "THE FAILURE TO APPRECIATE risk exposures at a firmwide level can be costly. For example, during the recent episode, the senior managers of some firms did not fully appreciate the extent of their firm's exposure to U.S. subprime mortgages. They did not realize that, in addition to the subprime mortgages on their books, they had exposures through the mortgage holdings of off-balance-sheet vehicles, through claims on counterparties exposed to subprime, and through certain complex securities. \u2014Chairman of the Federal Reserve, Ben Bernanke"
+        },
+        {
+          "paper_id": "2013_jofi.12082",
+          "text": "'We buy stuff with cheap debt and arbitrage on the difference with equity markets.' (Guy Hands, founding partner of the private equity firm Terra Firma, Financial Times, November 15, 2007) PRIVATE EQUITY INVESTORS are expert, repeat, and largely financially motivated players in capital markets."
+        }
+      ]
+    },
+    "puzzle_or_paradox": {
+      "count": 3,
+      "proportion": 0.061,
+      "description": "Opens by naming a puzzle, paradox, or striking empirical contradiction that the paper will resolve. Often uses words like 'puzzle', 'puzzlingly', or highlights a tension between theory and evidence, or between two empirical regularities.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12018",
+          "text": "THE MAGNITUDE OF THE EXPECTED excess return on stocks relative to bonds (the equity premium) constitutes one of the major puzzles in financial economics. As Mehra and Prescott (1985) show, the fluctuations observed in the consumption growth rate over U.S. history predict an equity premium that is far too small, assuming reasonable levels of risk aversion."
+        },
+        {
+          "paper_id": "2013_jofi.12032",
+          "text": "THE TREASURY BOND and the Treasury Inflation-Protected Securities (TIPS) markets are two of the largest and most actively traded fixed-income markets in the world. Despite this, we find that there is persistent mispricing on a massive scale across these two markets. Furthermore, this mispricing is almost invariably in one direction\u2014Treasury bonds are consistently overpriced relative to TIPS."
+        },
+        {
+          "paper_id": "2013_jofi.12081",
+          "text": "INTERNATIONAL INVESTORS EARN HIGH expected returns by borrowing in low interest rate currencies and lending in high interest rate currencies. I propose a simple explanation for this fact: bonds issued in the currencies of economies that account for a larger share of world wealth are a better hedge against consumption risk."
+        }
+      ]
+    },
+    "challenge_conventional_wisdom": {
+      "count": 3,
+      "proportion": 0.061,
+      "description": "Opens by stating what the literature or conventional wisdom assumes, then immediately challenges or contradicts it. Creates intellectual tension from the first sentence and signals a revisionist contribution.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12094",
+          "text": "MOST RESEARCH ON CORPORATE financial policy assumes that capital structure choices are made independently of the actions or characteristics of their peers. In other words, a firm's capital structure is typically assumed to be determined as a function of its marginal tax rate, expected deadweight loss in default, information environment, and incentive structure."
+        },
+        {
+          "paper_id": "2013_jofi.12084",
+          "text": "Previous work estimates picking and timing implicitly assuming that each manager is endowed with a fixed amount of each skill. But stock picking and market timing are not talents one is born with. They are the result of time spent analyzing data."
+        },
+        {
+          "paper_id": "2013_jofi.12121",
+          "text": "EQUITY RETURN PREDICTABILITY is widely considered a stylized fact. [...] A surprising recent finding questions the evidence for equity return predictability, and suggests that there are no out-of-sample benefits to investors from exploiting this predictability when making optimal portfolio decisions."
+        }
+      ]
+    },
+    "stylized_empirical_fact": {
+      "count": 3,
+      "proportion": 0.061,
+      "description": "Opens by stating an empirical regularity or stylized fact from prior research ('It is well recognized that...', 'It is well known that...'), then pivots to identify what is unknown or surprising given that fact. Differs from ALL_CAPS_STYLIZED_FACT in that the opening fact itself is the entire motivation (the paper exists to explain or extend that fact), rather than merely context.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12085",
+          "text": "IT IS WELL RECOGNIZED that executive compensation is an important tool of corporate governance in aligning the interests of shareholders and managers. Issues related to how executive compensation should be structured have therefore been front and center in corporate governance discussions ever since Jensen and Murphy (1990) argued famously that what matters in CEO pay is not how much you pay, but how you pay."
+        },
+        {
+          "paper_id": "2013_jofi.12080",
+          "text": "ACTIVE INVESTORS AND ASSET managers\u2014such as hedge funds, mutual funds, and proprietary traders\u2014try to predict security returns and trade to profit from their predictions. Such dynamic trading often entails significant turnover and transaction costs."
+        },
+        {
+          "paper_id": "2013_jofi.12024",
+          "text": "PENSION FUNDS HOLD A SIGNIFICANT share of the global market portfolio. During 2009, U.S. and U.K. pension fund assets amounted to $9.7 and $1.8 trillion (at 2011 exchange rates), representing 67.6% and 80.5% of GDP, respectively; by comparison, U.S. and U.K. mutual fund assets during 2009 amounted to $11.1 and $0.72 trillion, respectively."
+        }
+      ]
+    },
+    "direct_research_question": {
+      "count": 3,
+      "proportion": 0.061,
+      "description": "Opens directly with one or more interrogative sentences that name the paper's research question(s). Creates immediate focus and signals that the paper engages with a live policy or academic debate. Rare in JF; mostly found in papers with high policy relevance.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12025",
+          "text": "WHAT IS THE ROLE of global financial intermediaries in the international propagation of country-specific shocks? This question is at the center of the current academic and policy debate involving financial stability, new financial architecture, and monetary policy coordination."
+        },
+        {
+          "paper_id": "2013_jofi.12069",
+          "text": "TWO QUESTIONS CONCERNING EXECUTIVE compensation deserve particular attention. The first is: how does a firm's risk affect CEO's pay-to-performance sensitivity (hereafter PPS), that is, the ratio of incentive pay to firm performance?"
+        },
+        {
+          "paper_id": "2013_jofi.12046",
+          "text": "HOW DO FIRMS ALLOCATE resources across business units? Do units with better investment opportunities receive larger capital allocations and invest more? And, do units run by more powerful and better connected managers receive larger capital allocations?"
+        }
+      ]
+    },
+    "methodological_gap": {
+      "count": 3,
+      "proportion": 0.061,
+      "description": "Opens by describing existing methodology and identifying what it misses or cannot do. The gap itself is the motivation. Common in econometric/methods contributions and in papers introducing new measurement approaches.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12035",
+          "text": "THE TRADITIONAL EMPIRICAL METHODOLOGY for exploring asset pricing models entails estimation of asset betas (systematic risk measures) from time-series factor model regressions, followed by estimation of risk premia via cross-sectional regressions (CSRs) of asset returns on the estimated betas."
+        },
+        {
+          "paper_id": "2013_jofi.12053",
+          "text": "OVER THE LAST THREE decades, liquidity in equity and bond markets has been studied extensively in the finance literature. By contrast, the literature has had little to say about liquidity in the foreign exchange (FX) market."
+        },
+        {
+          "paper_id": "2013_jofi.12052",
+          "text": "MUCH ATTENTION HAS BEEN devoted to the questions of why firms choose to issue debt over equity, and how optimal capital structure is designed to minimize a firm's cost of financing (see Graham and Leary (2011) for a survey of the voluminous literature on capital structure). In this paper, we focus on a related but much less studied topic in corporate finance, namely, debt structure."
+        }
+      ]
+    },
+    "theoretical_tension": {
+      "count": 1,
+      "proportion": 0.02,
+      "description": "Opens by naming a debate or tension between competing theoretical predictions. The paper promises to resolve the tension empirically or theoretically. Rare in the sample.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12019",
+          "text": "THERE HAS BEEN A long-standing debate about the role of capital markets in promoting economic growth. While a positive relation has been theoretically argued and cross country empirical evidence has been provided (e.g., Beck, Levine, and Loayaza (2000), and Bekaert, Harvey, and Lundblad (2005)), the exact channel and the direction of causality have been more difficult to establish."
+        }
+      ],
+      "note": "rare"
+    },
+    "data_innovation": {
+      "count": 1,
+      "proportion": 0.02,
+      "description": "Opens by introducing a novel data source or measurement approach that enables the paper's contribution. The data novelty itself is the hook. Rare in the sample.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12043",
+          "text": "THIS STUDY INTRODUCES A novel measure of the probability of information-based trading in a stock, namely, BABYPIN, the proportion of total trading through the accounts of underaged investors. We begin by empirically validating this measure by showing that underaged accountholders are extremely successful at picking stocks, especially when they trade just before large price changes, major earnings announcements, and takeover announcements."
+        }
+      ],
+      "note": "rare"
+    }
+  },
+  "research_question_phrasings": {
+    "in_this_paper_we": {
+      "count": 24,
+      "description": "The most common phrasing: 'In this paper, we [verb]...' or closely related variants ('This paper [verbs]...'). Verbs used include: investigate, study, examine, show, test, ask, address, propose, develop, assess, revisit, explore, evaluate, fill this gap, attempt to fill, focus on.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12056",
+          "text": "This paper attempts to fill this gap in the liquidity management literature."
+        },
+        {
+          "paper_id": "2013_jofi.12109",
+          "text": "In this paper, we propose that firms originate and disseminate information to the media to influence their stock prices during important corporate events, a hypothesis we label active media management."
+        },
+        {
+          "paper_id": "2013_jofi.12046",
+          "text": "In this paper, we seek to answer these questions with direct evidence from a newly constructed data set."
+        },
+        {
+          "paper_id": "2013_jofi.12053",
+          "text": "This paper provides the first systematic study of liquidity in the FX market."
+        },
+        {
+          "paper_id": "2013_jofi.12122",
+          "text": "In this paper, we investigate how interindustry relations affect the timing and incidence of one of the most important phenomena in corporate finance: merger waves."
+        }
+      ]
+    },
+    "we_ask_whether": {
+      "count": 4,
+      "description": "A more targeted phrasing: 'We ask whether...', 'This leads to two important questions: ...', or 'We examine whether...'. Less common than 'In this paper, we...' but creates a sharper focus on a specific hypothesis.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12020",
+          "text": "This paper revisits the positive link between creditor protection and the expansion of credit and asks whether there are situations in which strengthening creditor rights could lead to a decline in credit use by firms."
+        },
+        {
+          "paper_id": "2013_jofi.12127",
+          "text": "In this paper, we ask whether the liquidity of today's fast, competitive U.S. equity markets can be accurately measured using NYSE's Monthly Trade and Quote (MTAQ) database."
+        },
+        {
+          "paper_id": "2013_jofi.12022",
+          "text": "This leads to two important questions: what is the borrowing capacity of the subprime population, and what are the resulting default rates when borrowers exhaust this capacity?"
+        }
+      ],
+      "note": "rare"
+    },
+    "direct_interrogative": {
+      "count": 4,
+      "description": "The paper poses the research question as one or more literal interrogative sentences (with question marks). Rare in JF; used only by papers with high policy salience or when the question itself is the hook.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12025",
+          "text": "WHAT IS THE ROLE of global financial intermediaries in the international propagation of country-specific shocks?"
+        },
+        {
+          "paper_id": "2013_jofi.12069",
+          "text": "TWO QUESTIONS CONCERNING EXECUTIVE compensation deserve particular attention. The first is: how does a firm's risk affect CEO's pay-to-performance sensitivity [...]?"
+        },
+        {
+          "paper_id": "2013_jofi.12046",
+          "text": "HOW DO FIRMS ALLOCATE resources across business units? Do units with better investment opportunities receive larger capital allocations and invest more?"
+        },
+        {
+          "paper_id": "2013_jofi.12032",
+          "text": "First, why is the mispricing there in the first place, and what accounts for its size and sign? Second, why does mispricing persist?"
+        }
+      ],
+      "note": "rare"
+    },
+    "we_show_that": {
+      "count": 12,
+      "description": "A results-forward phrasing: 'We show that...', 'We find that...', 'I show that...'. States the paper's finding as its research purpose. Common in theoretically-motivated papers where the finding is the research agenda.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12030",
+          "text": "In this paper, I show that the correlation between performance and survival induces another bias with the opposite sign: mutual fund alphas estimated from a survivorship bias-free data set are biased downward relative to the true alpha distribution."
+        },
+        {
+          "paper_id": "2013_jofi.12081",
+          "text": "I propose a simple explanation for this fact: bonds issued in the currencies of economies that account for a larger share of world wealth are a better hedge against consumption risk. As a consequence, larger economies have permanently lower real and nominal interest rates than smaller economies, resulting in persistent violations of uncovered interest parity (UIP)."
+        },
+        {
+          "paper_id": "2013_jofi.12108",
+          "text": "This paper shows that q-based measures of the diversification discount suffer from a significant upward bias due to mergers and acquisitions (M&A) activity and its accounting implications."
+        },
+        {
+          "paper_id": "2013_jofi.12041",
+          "text": "This paper uncovers a powerful new predictor of monthly stock returns in industrialized countries: lagged U.S. market returns."
+        }
+      ]
+    },
+    "we_hypothesize_test": {
+      "count": 5,
+      "description": "Hypothesis-driven phrasing: 'We hypothesize that...', 'We test the hypothesis that...', 'We argue that...'. Used by papers with a clear ex-ante hypothesis, typically in corporate finance.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12133",
+          "text": "We hypothesize that cash reserves enable a firm to mitigate the adverse effects of refinancing risk. [...] Consequently, we test the hypothesis that firms mitigate refinancing risk by managing their cash holdings."
+        },
+        {
+          "paper_id": "2013_jofi.12034",
+          "text": "We argue that shareholders consider firms with high levels of organization capital to be riskier than firms with more physical capital, and provide empirical evidence supporting this claim."
+        },
+        {
+          "paper_id": "2013_jofi.12136",
+          "text": "In this paper, we argue that investment-specific technology (IST) shocks are helpful in understanding the patterns of risk premia and comovement in the cross section of firms."
+        }
+      ]
+    }
+  },
+  "contribution_framings": {
+    "contribute_to_literature": {
+      "count": 18,
+      "description": "The most common contribution framing: 'We contribute to...', 'Our paper contributes to...', 'This paper contributes to...'. Typically maps the paper onto 2-3 literature strands. Often uses the plural ('contributes to several literatures', 'bridges two strands').",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12126",
+          "text": "Our study contributes to the nascent field of neurofinance, which seeks to characterize the computations undertaken by the brain to make financial decisions, and to understand how these computations map to behavior. [...] More broadly, our work also contributes to the rapidly growing field of neuroeconomics."
+        },
+        {
+          "paper_id": "2013_jofi.12069",
+          "text": "We contribute to the labor search literature (e.g., Mortensen and Pissarides (1994)) by integrating incentive contracts into a search model to examine CEO compensation and empirically testing the model's implications."
+        },
+        {
+          "paper_id": "2013_jofi.12042",
+          "text": "We contribute to the recently renascent literature on the real effects of a variety of shocks originating in the credit market and the stock market. [...] We also contribute to the literature on analyst coverage and corporate policies specifically as well as the literature on information asymmetry and corporate policies generally."
+        },
+        {
+          "paper_id": "2013_jofi.12027",
+          "text": "The paper contributes to the growing literature on the role and content of the media and its impact on asset prices and investor behavior."
+        }
+      ]
+    },
+    "first_to_show": {
+      "count": 10,
+      "description": "Novelty claim: 'We are the first to...', 'To our knowledge, this is the first...', 'We are aware of no other studies that...'. Signals a distinct empirical or methodological contribution. JF editors and reviewers scrutinize these claims, so they typically appear with hedging language ('to our knowledge', 'to the best of our knowledge').",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12056",
+          "text": "Compared to the growing literature on firms' choices between credit lines and cash (e.g., Lins, Servaes, and Tufano (2010), Campello et al. (2011), and Disatnik, Duchin, and Schmidt (2010)), we are the first to advance and test a full-fledged theory explaining how corporate exposure to aggregate risk drives firms' liquidity management."
+        },
+        {
+          "paper_id": "2013_jofi.12025",
+          "text": "To the best of our knowledge, our paper is the first that uses this methodology."
+        },
+        {
+          "paper_id": "2013_jofi.12042",
+          "text": "Moreover, to our knowledge, ours is the first paper to show that changes in analyst coverage cause changes in corporate policies."
+        },
+        {
+          "paper_id": "2013_jofi.12040",
+          "text": "We are aware of no other studies that establish these connections between law, stock markets, and innovative investment, or show that legal rules and the structure of financial markets have very different effects across R&D and fixed investment."
+        },
+        {
+          "paper_id": "2013_jofi.12127",
+          "text": "Although withdrawn quotes are directly observable, we are the first (to our knowledge) to address them, to document their substantial importance, and to recommend a fix for them."
+        }
+      ]
+    },
+    "threefold_contribution": {
+      "count": 5,
+      "description": "Numbered contribution structure: 'The contribution of this paper is threefold. First... Second... Third...' or 'This paper makes three contributions...'. Creates a clear reader roadmap. Most common in corporate finance papers with multiple empirical findings.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12019",
+          "text": "This paper provides at least three major contributions to the literature. First, it establishes a new channel through which the weakening of takeover pressure on management affects firm value. [...] Second, this paper shows that alternative governance mechanisms can substitute, albeit imperfectly, for the lack of pressure from hostile takeovers. Third, this paper enhances our understanding of the ways in which capital markets and corporate governance can affect economic growth."
+        },
+        {
+          "paper_id": "2013_jofi.12085",
+          "text": "Our marginal contribution to this literature is threefold. First, we develop a novel measure of pay duration that directly captures the mix of short-term and long-term pay. [...] Second, we use this measure to explain how pay duration varies in the cross-section based on executive and firm characteristics. And third, we examine the relationship between pay duration and an important corporate decision."
+        },
+        {
+          "paper_id": "2013_jofi.12096",
+          "text": "The contribution of this paper is threefold. First, we decompose commodity futures expected returns into spot and term premia [...] Second, we show that differences in expected returns on various trading strategies also result from time-variation in risk premia due to commodity futures characteristics. [...] Finally, just as variation in stock returns can be attributed to a limited number of factors like the three Fama-French factors, we show that cross-sectional variation in commodity futures returns can be attributed to a single basis factor for spot premia and to two additional basis factors for term premia."
+        }
+      ]
+    },
+    "bridge_strands": {
+      "count": 6,
+      "description": "Bridge framing: 'Our paper bridges...', 'This paper brings together...', 'Our paper connects several literatures.' Signals that the paper sits at the intersection of previously separate research traditions.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12123",
+          "text": "Our paper bridges and connects several literatures. First, we add to the literature on finance and growth by exploring the link between specific dimensions of financial sector development and the incidence and extent of tax evasion."
+        },
+        {
+          "paper_id": "2013_jofi.12136",
+          "text": "Our paper bridges and complements two distinct strands of the finance and macroeconomic literature."
+        },
+        {
+          "paper_id": "2013_jofi.12022",
+          "text": "This paper brings together two strands of literature\u2014the literature on the microeconomics of mortgages and the literature on endogenous incomplete markets."
+        }
+      ]
+    },
+    "overall_findings_show": {
+      "count": 8,
+      "description": "Results-as-contribution framing: 'Overall, our findings...', 'In sum, our results show...', 'Overall, we show that...'. The contribution is stated as a summary of what the paper found, rather than a methodological or novelty claim. Common in papers where the empirical result itself is the primary contribution.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12040",
+          "text": "Overall, our findings provide robust evidence that legal rules and financial market developments that increase access to stock market financing have a substantial positive impact on innovative investment at the firm level, but are much less important for firm investment in fixed capital."
+        },
+        {
+          "paper_id": "2013_jofi.12122",
+          "text": "Overall, we show that the network of real economic transactions helps to explain the formation and propagation of merger waves."
+        },
+        {
+          "paper_id": "2013_jofi.12057",
+          "text": "Overall, these results suggest that a strong and independent risk management function can curtail tail risk exposures at banks."
+        },
+        {
+          "paper_id": "2013_jofi.12041",
+          "text": "In sum, our results show that lead-lag relationships are an important feature of international stock return predictability, with the United States generally playing a leading role."
+        }
+      ]
+    },
+    "central_contribution": {
+      "count": 3,
+      "description": "Uses 'central contribution' or 'key contribution' to signal the paper's primary contribution. Less common than 'threefold' or 'contribute to' framings.",
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12055",
+          "text": "The central contribution of this paper is to show how and why real and financial factors affect public and private firms differently in their acquisition and asset sale behavior."
+        },
+        {
+          "paper_id": "2013_jofi.12109",
+          "text": "The central contribution of this paper is to provide some of the first evidence that the fundamental relationship between information and stock prices can be distorted by a firm's strategic incentives to control its news coverage."
+        }
+      ],
+      "note": "rare"
+    }
+  },
+  "papers_analyzed": 49
+}

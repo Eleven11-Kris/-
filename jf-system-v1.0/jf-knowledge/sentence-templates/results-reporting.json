@@ -1,0 +1,23 @@
+{
+  "source_section": "Results",
+  "paper_count": 113,
+  "mean_length": 30.0,
+  "std_length": 33.1,
+  "top_openers": {
+    "The": 2586,
+    "In": 940,
+    "We": 845,
+    "This": 665,
+    "For": 442,
+    "To": 284,
+    "However,": 227,
+    "As": 210,
+    "These": 205,
+    "Panel": 184,
+    "I": 138,
+    "Our": 135,
+    "A": 124,
+    "Thus,": 111,
+    "If": 106
+  }
+}

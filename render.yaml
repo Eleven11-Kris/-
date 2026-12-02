@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: finmetrics-tutor
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: FIN_ACCESS_PASSWORD
+        sync: false
+      - key: FIN_LLM_API_KEY
+        sync: false
+      - key: FIN_LLM_BASE_URL
+        value: https://api.openai.com/v1
+      - key: FIN_LLM_MODEL
+        value: gpt-4o-mini
+      - key: FIN_STORE_PATH
+        value: /app/data/tutor.json
+      - key: FIN_UPLOAD_DIR
+        value: /app/data/uploads
+      - key: FIN_RUNS_DIR
+        value: /app/data/runs
+      - key: FIN_PAPERS_DIR
+        value: /app/data/papers
+      - key: FIN_LINEAGE_DIR
+        value: /app/data/lineage
+    disk:
+      name: finmetrics-data
+      mountPath: /app/data
+      sizeGB: 5

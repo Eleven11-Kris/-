@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+_scratch/
+.pytest_cache/
+
+# 运行时数据与个人档案，不进仓库；示例数据由启动时 ensure_samples 生成
+data/
+
+# 本机工具与截图
+.trae/
+.vscode/
+.screenshots/
+.trae-html-share-packages/
+.workbuddy-ai/
+.DS_Store

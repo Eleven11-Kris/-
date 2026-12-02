@@ -1,0 +1,32 @@
+section,paper_count,avg_extreme_combined_pct,avg_extreme_short_pct,avg_extreme_long_pct
+Preamble,3117,89.2,8.0,81.2
+References,2250,91.3,4.6,86.8
+Data,505,88.5,14.4,74.1
+Discussion,39,74.2,8.7,65.5
+Appendix,434,76.5,23.6,52.9
+Hypothesis Development,62,89.7,27.1,62.7
+Methodology,39,84.1,9.2,75.0
+Conclusion,81,79.3,20.6,58.7
+Robustness,78,87.4,9.1,78.2
+Results,113,86.2,14.9,71.3
+Introduction,15,87.5,14.9,72.7
+Literature Review,32,92.3,9.8,82.5
+Mechanism,17,85.8,34.1,51.7
+
+# Agent-extracted semantic patterns
+# claim-evidence-interpretation: 90% overall
+# gap-fill: 84% overall
+# broad-to-narrow: 86% overall
+# puzzle-resolution: 71% overall
+# alternative-explanation-refutation: 80% overall
+# competing-mechanisms: 65% overall
+# expectation-contradiction: 80% overall
+# peel-the-onion: 85% overall
+# hypothesis-test-result: 96% overall
+# question-answer-implication: 65% overall
+# summary-synthesis: 98% overall
+# method-description: 95% overall
+# decomposition-framework: 35% overall
+# analogy-illustration: 20% overall
+# paper-roadmap: 88% overall
+# scope-condition-limitation: 50% overall

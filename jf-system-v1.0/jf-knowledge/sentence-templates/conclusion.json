@@ -1,0 +1,1438 @@
+{
+  "source_section": "Conclusion",
+  "paper_count": 81,
+  "mean_length": 29.2,
+  "std_length": 37.2,
+  "top_openers": {
+    "The": 1185,
+    "In": 346,
+    "This": 253,
+    "We": 224,
+    "For": 185,
+    "To": 86,
+    "However,": 85,
+    "As": 77,
+    "Thus,": 65,
+    "It": 58,
+    "These": 57,
+    "Panel": 56,
+    "I": 55,
+    "If": 55,
+    "Summary": 50
+  },
+  "meta": {
+    "total_papers": 49,
+    "papers_with_conclusion": 47,
+    "papers_without_conclusion": 2,
+    "extraction_date": "2026-07-06",
+    "missing_paper_ids": [
+      "2013_jofi.12126",
+      "2013_jofi.12025"
+    ]
+  },
+  "per_paper": [
+    {
+      "paper_id": "2013_jofi.12056",
+      "status": "success",
+      "conclusion_header": "III. Concluding Remarks",
+      "opening": {
+        "verbatim": "We show theoretically and empirically that aggregate risk affects \ufb01rms\u2019",
+        "classification": "other",
+        "paper_id": "2013_jofi.12056"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "We show theoretically and empirically that aggregate risk affects \ufb01rms\u2019\nchoice between cash and credit lines. Our results show a negative, statisti-\ncally signi\ufb01cant, and economically large effect of systematic risk exposure on\nthe fraction of total liquidity that is held via credit lines. We also measure\ntime-series changes in aggregate volatility using VIX, and show that \ufb01rms\ntend to hold more cash and initiate fewer credit lines when aggregate risk\nrises. Finally, we report results that sugge...",
+        "2110\nThe Journal of Finance R\n\u20dd\ndecision to manage liquidity needs through cash holdings or lines of credit\nshould be affected by unexpected shocks to capital of its relation bank(s), espe-\ncially during crises (when other better-capitalized banks also \ufb01nd it dif\ufb01cult to\noffer further lines of credit given heightened aggregate risk levels). Finally, the\nanticipation of government bailouts during aggregate crises can lead to ex-ante\nunderinvestment in bank capital, generate moral hazard in the fo..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: July 20, 2010; Final version received: April 10, 2013\nActing Editor: Peter Tufano",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12109",
+      "status": "success",
+      "conclusion_header": "VI. Conclusion",
+      "opening": {
+        "verbatim": "Combining novel hand-collected data on the timing of merger negotiations",
+        "classification": "other",
+        "paper_id": "2013_jofi.12109"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Who Writes the News?\n289",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12126",
+      "status": "no_conclusion_found",
+      "conclusion_header": null,
+      "opening": null,
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": null,
+      "closing_type": null
+    },
+    {
+      "paper_id": "2013_jofi.12019",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "The enactment of antitakeover laws is shrouded in controversy and is vig-",
+        "classification": "other",
+        "paper_id": "2013_jofi.12019"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: April 1, 2009; Final version received: December 14, 2012\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12085",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "There has been a long-standing intuition in the executive compensation liter-",
+        "classification": "other",
+        "paper_id": "2013_jofi.12085"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "There has been a long-standing intuition in the executive compensation liter-\nature that the extent to which a CEO\u2019s compensation is long-term or short-term\nwill affect the investment and effort allocation decisions of the CEO. In fact,\nthis is the main reason for the enormous attention devoted\u2014both in research\nand in policy discussions\u2014to the issue of possibly inef\ufb01cient \u201cshort-termism\u201d\nin executive compensation. However, lacking an empirical measure that quan-\nti\ufb01es the extent to which compens..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: February 28, 2012; Final version received: May 14, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12069",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "This paper addresses two questions regarding executive compensation: (1)",
+        "classification": "other",
+        "paper_id": "2013_jofi.12069"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "Optimal CEO Compensation with Search\n2047\nto \ufb01rm value depends positively on \ufb01rm idiosyncratic risks and negatively on\n\ufb01rm systematic risks.\nA natural extension of the current study is to investigate whether the model\npredictions hold for executive compensation practices worldwide. For example,\nOxelheim, Wihlborg, and Zhang (2010) show that macroeconomic in\ufb02uences on\nSwedish CEOs\u2019 compensation are substantial. It would be relevant to investi-\ngate how \ufb01rms\u2019 systematic and idiosyncratic risks aff..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: May 13, 2010; Final version received: May 10, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12025",
+      "status": "no_conclusion_found",
+      "conclusion_header": null,
+      "opening": null,
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": null,
+      "closing_type": null
+    },
+    {
+      "paper_id": "2013_jofi.12080",
+      "status": "success",
+      "conclusion_header": "VII. Conclusion",
+      "opening": {
+        "verbatim": "This paper provides a highly tractable framework for studying optimal trad-",
+        "classification": "this_paper_studies",
+        "paper_id": "2013_jofi.12080"
+      },
+      "limitations": [
+        "This paper provides a highly tractable framework for studying optimal trad-\ning strategies in the presence of several return predictors, risk and correlation\nconsiderations, as well as transaction costs. We derive an explicit closed-form\nsolution for the optimal trading policy, which gives rise to several intuitive\nresults. The optimal portfolio tracks an aim portfolio, which is analogous to\nthe optimal portfolio in the absence of trading costs in its trade-off between\nrisk and return, but is di..."
+      ],
+      "policy_implications": [
+        "This paper provides a highly tractable framework for studying optimal trad-\ning strategies in the presence of several return predictors, risk and correlation\nconsiderations, as well as transaction costs. We derive an explicit closed-form\nsolution for the optimal trading policy, which gives rise to several intuitive\nresults. The optimal portfolio tracks an aim portfolio, which is analogous to\nthe optimal portfolio in the absence of trading costs in its trade-off between\nrisk and return, but is di..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Dynamic Trading with Predictable Returns and Transaction Costs 2333",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12132",
+      "status": "success",
+      "conclusion_header": "VI. Conclusions",
+      "opening": {
+        "verbatim": "This paper employs a new approach using option prices to estimate the value",
+        "classification": "other",
+        "paper_id": "2013_jofi.12132"
+      },
+      "limitations": [
+        "This paper employs a new approach using option prices to estimate the value\nof the shareholder voting rights embedded in the stock price. The method does\nso by synthesizing a nonvoting share using put-call parity, and by comparing\nits price to that of the underlying stock. The method allows for the estimation\nof the value of voting rights for a large number of stocks at any point in time.\nEmpirically, we \ufb01nd our measure to be positive and increasing with the\nexpected life of the synthetic stocks..."
+      ],
+      "policy_implications": [],
+      "forward_pointers": [
+        "This paper employs a new approach using option prices to estimate the value\nof the shareholder voting rights embedded in the stock price. The method does\nso by synthesizing a nonvoting share using put-call parity, and by comparing\nits price to that of the underlying stock. The method allows for the estimation\nof the value of voting rights for a large number of stocks at any point in time.\nEmpirically, we \ufb01nd our measure to be positive and increasing with the\nexpected life of the synthetic stocks..."
+      ],
+      "closing_sentence": "Initial submission: January 24, 2011; Final version received: September 26, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12035",
+      "status": "success",
+      "conclusion_header": "VI. Conclusion",
+      "opening": {
+        "verbatim": "We analyze the asymptotic properties of the traditional CSR methodology",
+        "classification": "other",
+        "paper_id": "2013_jofi.12035"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "Pricing Model Performance and the Two-Pass CSR Methodology\n2647\ndifferences between these two models are not reliably different from zero,\nhowever, regardless of whether OLS or GLS estimation is employed, and\nregardless of whether the zero-beta rate is constrained to equal the risk-\nfree rate. The durable goods consumption model of Yogo (2006) is compet-\nitive with FF3 and ICAPM in the main analysis, but its performance de-\nclines dramatically when we impose economic restrictions on the zero-bet..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "2648\nThe Journal of Finance R\n\u20dd",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12053",
+      "status": "success",
+      "conclusion_header": "VII. Conclusion",
+      "opening": {
+        "verbatim": "Using a novel and comprehensive data set of intraday data, this paper pro-",
+        "classification": "other",
+        "paper_id": "2013_jofi.12053"
+      },
+      "limitations": [
+        "1838\nThe Journal of Finance R\n\u20dd\ndriven by shocks that affect the FX market as a whole rather than individ-\nual FX rates. The large liquidity comovements across markets that we doc-\nument imply that the FX market is likely to become illiquid precisely when\nthe U.S. equity and bond markets are illiquid, impairing the ef\ufb01cacy of inter-\nnational and cross-asset class diversi\ufb01cation as a means of reducing liquidity\nrisk.\nSecond, we analyze the impact of liquidity risk on carry trades. During our\nsamp..."
+      ],
+      "policy_implications": [
+        "1838\nThe Journal of Finance R\n\u20dd\ndriven by shocks that affect the FX market as a whole rather than individ-\nual FX rates. The large liquidity comovements across markets that we doc-\nument imply that the FX market is likely to become illiquid precisely when\nthe U.S. equity and bond markets are illiquid, impairing the ef\ufb01cacy of inter-\nnational and cross-asset class diversi\ufb01cation as a means of reducing liquidity\nrisk.\nSecond, we analyze the impact of liquidity risk on carry trades. During our\nsamp..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: February 14, 2011; Final version received: March 29, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12133",
+      "status": "success",
+      "conclusion_header": "III. Conclusion",
+      "opening": {
+        "verbatim": "We hypothesize that \ufb01rms mitigate the re\ufb01nancing risk resulting from",
+        "classification": "other",
+        "paper_id": "2013_jofi.12133"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: August 3, 2011; Final version received: November 4, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12081",
+      "status": "success",
+      "conclusion_header": "VI. Conclusion",
+      "opening": {
+        "verbatim": "This paper presents an international asset pricing model that endogenizes",
+        "classification": "this_paper_studies",
+        "paper_id": "2013_jofi.12081"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: August 29, 2010; Final version received: June 14, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12121",
+      "status": "success",
+      "conclusion_header": "III. Conclusions",
+      "opening": {
+        "verbatim": "This paper studies the problem of an investor interested in forming optimal",
+        "classification": "this_paper_studies",
+        "paper_id": "2013_jofi.12121"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: June 2, 2010; Final version received: September 12, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12030",
+      "status": "success",
+      "conclusion_header": "IV. Conclusions",
+      "opening": {
+        "verbatim": "Reverse survivorship bias affects the measurement of mutual fund managers\u2019",
+        "classification": "other",
+        "paper_id": "2013_jofi.12030"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "Reverse Survivorship Bias\n811\nin, the (positive) direct survivorship bias decreases but the (negative) reverse\nsurvivorship bias begins to drag fund-speci\ufb01c alpha estimates down. When all\ndead funds are in, the mean alpha estimate is too low by approximately 60\nbasis points per year.\nThe question of whether any active fund managers have valuable information\nis a central question in the \ufb01eld of empirical asset pricing. Although the aver-\nage actively managed dollar must lose money because of the ..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: May 9, 2011; Final version received: February 28, 2012\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12018",
+      "status": "success",
+      "conclusion_header": "III. Conclusion",
+      "opening": {
+        "verbatim": "This paper shows that a continuous-time endowment model in which there is",
+        "classification": "other",
+        "paper_id": "2013_jofi.12018"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: March 3, 2009; Final version received: January 2, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12046",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "Our analysis opens up the black box of internal capital markets and tests",
+        "classification": "other",
+        "paper_id": "2013_jofi.12046"
+      },
+      "limitations": [
+        "Our analysis opens up the black box of internal capital markets and tests\npredictions of theories linking managerial power and connections to budget\nallocations. We provide some of the \ufb01rst empirical evidence that, although all\nmanagers use the standardized budgeting process to build buffers into their\nbudgets, units run by more powerful and better connected managers obtain\nsubstantially larger capital allocations at times of \ufb01rm-wide \ufb01nancial slack. It\nis thus in the wake of ad hoc cash windfal..."
+      ],
+      "policy_implications": [
+        "Our analysis opens up the black box of internal capital markets and tests\npredictions of theories linking managerial power and connections to budget\nallocations. We provide some of the \ufb01rst empirical evidence that, although all\nmanagers use the standardized budgeting process to build buffers into their\nbudgets, units run by more powerful and better connected managers obtain\nsubstantially larger capital allocations at times of \ufb01rm-wide \ufb01nancial slack. It\nis thus in the wake of ad hoc cash windfal..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "1622\nThe Journal of Finance R\n\u20dd",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12052",
+      "status": "success",
+      "conclusion_header": "IV. Conclusion and Areas for Future Research",
+      "opening": {
+        "verbatim": "This paper provides the \ufb01rst large sample evidence on the patterns and",
+        "classification": "this_paper_studies",
+        "paper_id": "2013_jofi.12052"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "2138\nThe Journal of Finance R\n\u20dd",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12084",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "Do investment managers add value for their clients? The answer to this",
+        "classification": "other",
+        "paper_id": "2013_jofi.12084"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: November 16, 2011; Final version received: May 28, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12043",
+      "status": "success",
+      "conclusion_header": "VI. Summary and Conclusions",
+      "opening": {
+        "verbatim": "This paper proposes that the proportion of total trading activity through",
+        "classification": "other",
+        "paper_id": "2013_jofi.12043"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Further analysis\n25 For example, see Armstrong et al. (2011), Easley, Hvidkjaer, and O\u2019Hara (2002), and Mohan-\nram and Rajgopal (2009).\n26 The world market \u03b2 is estimated using the same procedure as the local \u03b2 (see Internet",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12096",
+      "status": "success",
+      "conclusion_header": "V. Summary and Conclusions",
+      "opening": {
+        "verbatim": "This paper analyzes the various risk premia present in commodity futures",
+        "classification": "other",
+        "paper_id": "2013_jofi.12096"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Anatomy of Commodity Futures Risk Premia\n479",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12091",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "This paper shows that expanding access to \ufb01nance to low-income individuals",
+        "classification": "other",
+        "paper_id": "2013_jofi.12091"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "1374\nThe Journal of Finance R\n\u20dd\n\ufb01nancial sector. Azteca was probably competing for clients with existing MFIs\nand credit unions. Thus, the impact on the economic outcomes we observe could\nhave stemmed from the access to credit and savings provided by Azteca, or by\na number of other \ufb01nancial institutions.30 Nevertheless, our evidence suggests\nthat improving access to low-income households has a signi\ufb01cant impact on\nboth the labor market and income levels.\nOverall, these \ufb01ndings indicate that acce..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: September 8, 2011; Final version received: June 3, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12031",
+      "status": "success",
+      "conclusion_header": "VI. Conclusion",
+      "opening": {
+        "verbatim": "We present a new model of shadow banking that describes securitization",
+        "classification": "other",
+        "paper_id": "2013_jofi.12031"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "We present a new model of shadow banking that describes securitization\nwithout any risk transfer outside the core banks. Securitization allows banks\nto diversify idiosyncratic risk while concentrating their exposure to systematic\nrisk. This process enables them to expand their balance sheets by essentially\nfunding carry trades with riskless debt. When all risks are recognized ex ante,\nthis market ef\ufb01ciently allocates them to risk-neutral \ufb01nancial intermediaries\nand expands opportunities for insu..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: June 1, 2011; Final version received: January 7, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12083",
+      "status": "success",
+      "conclusion_header": "IV. Conclusions",
+      "opening": {
+        "verbatim": "In this paper, we use price deviations from asset fundamentals as a measure",
+        "classification": "in_this_paper_we",
+        "paper_id": "2013_jofi.12083"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: May 31, 2011; Final version received: May 28, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12092",
+      "status": "success",
+      "conclusion_header": "VII. Summary and Conclusions",
+      "opening": {
+        "verbatim": "NA implies the existence of positive Arrow-Debreu (1952) state prices, a",
+        "classification": "other",
+        "paper_id": "2013_jofi.12092"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: November 8, 2011; Final version received: June 28, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12021",
+      "status": "success",
+      "conclusion_header": "VI. Conclusion",
+      "opening": {
+        "verbatim": "We provide comprehensive evidence on the return premia to value and mo-",
+        "classification": "other",
+        "paper_id": "2013_jofi.12021"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: June 26, 2009; Final version received: December 20, 2012\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12026",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "This paper develops a novel approach to measuring income diversion. Using",
+        "classification": "this_paper_studies",
+        "paper_id": "2013_jofi.12026"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [
+        "Taxes, Theft, and Firm Performance\n1471\nNext, I \ufb01nd empirical support for the hypothesis that the observed effect\ncomes from managerial diversion rather than from tax evasion per se. For\nsolely owned \ufb01rms managed by their owners, the effect of income diversion on\n\ufb01rm performance is not signi\ufb01cantly different from zero, whereas for \ufb01rms not\nmanaged by their owners, the effect of income diversion on \ufb01rm performance\nis negative and statistically signi\ufb01cant at the 1% level.\nFinally, following Desai,..."
+      ],
+      "closing_sentence": "Initial submission: April 20, 2010; Final version received: December 20, 2012\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12047",
+      "status": "success",
+      "conclusion_header": "IV. Conclusion",
+      "opening": {
+        "verbatim": "The results in this paper suggest that both the business cycle and investor",
+        "classification": "other",
+        "paper_id": "2013_jofi.12047"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "The results in this paper suggest that both the business cycle and investor\nsentiment have signi\ufb01cant and independent effects on the cost of external\n\ufb01nance. In the introduction, we explain how our \ufb01ndings relate to previous\nstudies in \ufb01nance and economics. We now look ahead to two areas of emerging\nresearch for which our results may be relevant.\nIn a recent paper, Bolton, Chen, and Wang (2013) study the \ufb01nancial manage-\nment (e.g., cash accumulation, investment, equity issuance, risk management..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: September 27, 2011; Final version received: February 26, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12040",
+      "status": "success",
+      "conclusion_header": "IV. Conclusions and Implications",
+      "opening": {
+        "verbatim": "We examine the causal connections between a country\u2019s legal system, the",
+        "classification": "other",
+        "paper_id": "2013_jofi.12040"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [
+        "1544\nThe Journal of Finance R\n\u20dd\ndebate by showing that access to stock market \ufb01nancing matters much more\nfor the R&D investment of small \ufb01rms compared to large \ufb01rms. Given our re-\nsults, together with the \ufb01ndings in Beck et al. (2008) and related studies (e.g.,\nDemirg\u00a8uc\u00b8-Kunt and Maksimovic (1998), Beck, Demirg\u00a8uc\u00b8-Kunt, and Maksi-\nmovic (2005)), it appears that the preponderance of evidence points to \ufb01nancial\ndevelopment disproportionately impacting small \ufb01rms.\nD. Does Financial Architecture M..."
+      ],
+      "closing_sentence": "Law, Stock Markets, and Innovation\n1545",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12023",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "The ABCP market contracted about $350 billion in the last 5 months of",
+        "classification": "other",
+        "paper_id": "2013_jofi.12023"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: January 22, 2010; Final version received: January 17, 2012\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12122",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "Using detailed data from the BEA, this paper models the U.S. economy",
+        "classification": "other",
+        "paper_id": "2013_jofi.12122"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: July 17, 2010; Final version received: September 9, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12057",
+      "status": "success",
+      "conclusion_header": "VI. Conclusion",
+      "opening": {
+        "verbatim": "In this paper, we examine the organizational structure of the risk manage-",
+        "classification": "in_this_paper_we",
+        "paper_id": "2013_jofi.12057"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Stronger Risk Controls, Lower Risk\n1797",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12055",
+      "status": "success",
+      "conclusion_header": "VI. Conclusions",
+      "opening": {
+        "verbatim": "We examine the participation of public and private \ufb01rms in merger waves.",
+        "classification": "other",
+        "paper_id": "2013_jofi.12055"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "Private and Public Merger Waves\n2215\nproductivity of acquired assets, especially in transactions between public \ufb01rms\nand when public acquirers have higher valuations and stock market liquidity.\nOur paper enhances our understanding of mergers and acquisitions across\ndifferent organization forms and over the business cycle. First, we \ufb01nd that both\nef\ufb01ciency and \ufb01nancial access affect acquisition decisions. Firms with higher\nproductivity are more likely to buy assets and \ufb01rms with lower productivit..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: September 20, 2010; Final version received: April 1, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12082",
+      "status": "success",
+      "conclusion_header": "IV. Conclusions",
+      "opening": {
+        "verbatim": "This paper constructs a large, detailed, and geographically diverse sample",
+        "classification": "other",
+        "paper_id": "2013_jofi.12082"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "This paper constructs a large, detailed, and geographically diverse sample\nof 1,157 buyouts to study the determinants of \ufb01nancial structure in these\nincreasingly important transactions and compare their capital structure to\na matched sample of public companies. We \ufb01nd no cross-sectional relation\nbetween the \ufb01nancial structure of buyouts and matched public \ufb01rms. This\n\ufb01nding is robust to a large number of alternative measures of leverage and\ncontrol samples.\nThe lack of a relation between LBO \ufb01nan..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: September 13, 2010; Final version received: May 17, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12034",
+      "status": "success",
+      "conclusion_header": "IV. Conclusion",
+      "opening": {
+        "verbatim": "Our paper considers the appropriate discount rate investors should use to",
+        "classification": "other",
+        "paper_id": "2013_jofi.12034"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "Our paper considers the appropriate discount rate investors should use to\nvalue organization capital. In our model, organization capital is embodied in\nkey talent. As a result, investing in \ufb01rms with high levels of organization\ncapital exposes shareholders to additional risks because shareholders do not\nown all of the cash \ufb02ows from organization capital.\nThe share of cash \ufb02ows from organization capital that shareholders can cap-\nture varies systematically with the outside option of the \ufb01rm\u2019s key..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: July 5, 2010; Final version received: January 22, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12020",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "Much of our understanding of creditor rights is based on the notion that bet-",
+        "classification": "other",
+        "paper_id": "2013_jofi.12020"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "Much of our understanding of creditor rights is based on the notion that bet-\nter enforcement of contracts reduces borrowing costs, thereby relaxing \ufb01nancial\nconstraints. The economic justi\ufb01cation for this view is that strengthening credi-\ntor rights expands the contract space, which constitutes a Pareto improvement.\nIn this paper, we investigate the effect of strengthening creditor rights in India\non \ufb01rms\u2019 \ufb01nancial policies. We \ufb01nd that an increase in the rights of secured\ncreditors led to a re..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: June 4, 2009; Final version received: January 2, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12127",
+      "status": "success",
+      "conclusion_header": "XIII. Conclusion",
+      "opening": {
+        "verbatim": "We investigate whether today\u2019s fast, competitive U.S. equity markets yield",
+        "classification": "other",
+        "paper_id": "2013_jofi.12127"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: November 9, 2011; Final version received: September 11, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12094",
+      "status": "success",
+      "conclusion_header": "VI. Conclusions",
+      "opening": {
+        "verbatim": "This study has shown that \ufb01rms do not make \ufb01nancing decisions in isola-",
+        "classification": "other",
+        "paper_id": "2013_jofi.12094"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "This study has shown that \ufb01rms do not make \ufb01nancing decisions in isola-\ntion. Rather, the \ufb01nancing decisions and, to a lesser extent, the characteristics\nof peer \ufb01rms are important determinants of corporate capital structures and\n\ufb01nancial policies. Interdependencies among debt and equity issuances drive\ninterdependencies among leverage ratios. Indeed, peer \ufb01rm behavior has a re-\nmarkably robust and large impact on corporate capital structure, larger than\nany other observable determinant, on aver..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: July 30, 2010; Final version received: June 14, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12042",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "In this paper, we study the real effects of \ufb01nancial shocks in the context",
+        "classification": "in_this_paper_we",
+        "paper_id": "2013_jofi.12042"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "In this paper, we study the real effects of \ufb01nancial shocks in the context\nof analyst coverage and corporate policies. We hypothesize that a decrease in\nanalyst coverage increases information asymmetry, and thus increases the cost\nof capital. Consequently, the pro\ufb01tability of projects decreases, so the optimal\namount of investment decreases. Likewise, since the cost of external \ufb01nancing\nincreases both in absolute terms and relative to the cost of internal \ufb01nancing,\nthe optimal amount of external...",
+        "The Real Effects of Financial Shocks\n1437\nfor smaller \ufb01rms, for \ufb01rms with less analyst coverage, and for \ufb01rms with a\nbigger increase in information asymmetry. Similarly, our results are stronger\nfor \ufb01rms that are \ufb01nancially constrained. Taken as a whole, our results suggest\nthat analysts are important information intermediaries that signi\ufb01cantly affect\ncorporate policies. These results extend our understanding of the real effects\nof \ufb01nancial shocks.\nInitial submission: March 23, 2011; Final vers..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: March 23, 2011; Final version received: February 12, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12022",
+      "status": "success",
+      "conclusion_header": "VI. Concluding Remarks",
+      "opening": {
+        "verbatim": "We develop an analytically tractable model of secured lending to liquidity",
+        "classification": "other",
+        "paper_id": "2013_jofi.12022"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [
+        "872\nThe Journal of Finance R\n\u20dd\non income correlation. The proportion of distressed sales should be both more\nstable and smaller on average when income correlation is lower. Further, we\npredict that the reduction in the transaction cost parameter \u03c7 that occurred\nduring the subprime boom must have led to a higher increase in transactions\nin areas with low income correlation. Assessing whether these predictions hold\nin the data could be an interesting avenue for future research.\nWe make a number of..."
+      ],
+      "closing_sentence": "Initial submission: December 10, 2009; Final version received: November 30, 2012\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12032",
+      "status": "success",
+      "conclusion_header": "VII. Conclusion",
+      "opening": {
+        "verbatim": "In this paper, we study the relative pricing of TIPS and Treasury bonds.",
+        "classification": "in_this_paper_we",
+        "paper_id": "2013_jofi.12032"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "The TIPS-Treasury Bond Puzzle\n2189\nexplanation of the persistence of mispricing in \ufb01nancial markets. In particular,\nwe show that TIPS-Treasury mispricing narrows as additional capital \ufb02ows\ninto the hedge fund sector, that TIPS-Treasury mispricing is correlated with\narbitrage mispricing in other markets, and that TIPS-Treasury mispricing can\nbe forecast using measures of changes in aggregate investor wealth.\nFinally, we show that TIPS are almost always too \u201ccheap\u201d relative to Treasury\nbonds. An i..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: January 20, 2012; Final version received: September 24, 2012\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12024",
+      "status": "success",
+      "conclusion_header": "VI. Conclusions",
+      "opening": {
+        "verbatim": "This paper uses a proprietary data set to study decentralization in invest-",
+        "classification": "other",
+        "paper_id": "2013_jofi.12024"
+      },
+      "limitations": [
+        "This paper uses a proprietary data set to study decentralization in invest-\nment management in the U.K. pension fund industry from 1984 to 2004. Over\nthis time period, most pension fund sponsors shifted from employing balanced\nmanagers, who invest across all asset classes, to more specialist managers,\nwho specialize in a small number of asset classes, often just one. In addition,\nthese sponsors shifted from a single manager (typically, balanced) to competing\nmultiple managers (balanced, speciali..."
+      ],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: February 4, 2010; Final version received: December 17, 2012\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12120",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "This paper examines one form of offshore tax evasion and its effects on FPI.",
+        "classification": "this_paper_studies",
+        "paper_id": "2013_jofi.12120"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "This paper examines one form of offshore tax evasion and its effects on FPI.\nSpeci\ufb01cally, we examine the effects of round tripping tax evasion in U.S. eq-\nuity and debt markets, whereby U.S. individuals route their U.S. investments\nthrough entities in tax havens to appear as if they are foreign investors. Under\nthe economic theory of crime as applied to tax evasion (Becker (1968), Alling-\nham and Sandmo (1972), Slemrod (2007)), investors face a tension between the\nincentives to evade and the lik..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: March 22, 2012; Final version received: July 30, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12123",
+      "status": "success",
+      "conclusion_header": "III. Conclusions",
+      "opening": {
+        "verbatim": "This paper explores the association of credit information sharing and bank",
+        "classification": "other",
+        "paper_id": "2013_jofi.12123"
+      },
+      "limitations": [],
+      "policy_implications": [
+        "This paper explores the association of credit information sharing and bank\nbranch penetration with the incidence and extent of tax evasion across coun-\ntries and \ufb01rms. We \ufb01nd strong evidence that \ufb01rms in countries with deeper\nand more effective systems of credit information sharing and higher bank\nbranch penetration tend to hide a smaller share of their sales and are less\nlikely to evade taxes. This effect is particularly strong for \ufb01rms in small cities\nand for \ufb01rms of smaller size. Furthermore,..."
+      ],
+      "forward_pointers": [],
+      "closing_sentence": "Why Do Firms Evade Taxes?\n807",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12041",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "We analyze lead-lag relationships among industrialized country stock re-",
+        "classification": "other",
+        "paper_id": "2013_jofi.12041"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: January 6, 2011; Final version received: February 12, 2013\nEditor: Andrew Ang",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12136",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "In the last few years, we have seen signi\ufb01cant developments in structural",
+        "classification": "other",
+        "paper_id": "2013_jofi.12136"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: September 8, 2010; Final version received: August 4, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12068",
+      "status": "success",
+      "conclusion_header": "VII. Conclusion",
+      "opening": {
+        "verbatim": "This paper builds an equilibrium model where the representative investor is",
+        "classification": "other",
+        "paper_id": "2013_jofi.12068"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: April 27, 2010; Final version received: April 25, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12027",
+      "status": "success",
+      "conclusion_header": "IV. Conclusion",
+      "opening": {
+        "verbatim": "This paper constructs a measure of sentiment based on \ufb01nancial news from",
+        "classification": "other",
+        "paper_id": "2013_jofi.12027"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [],
+      "closing_sentence": "Initial submission: May 16, 2009; Final version received: December 4, 2012\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    },
+    {
+      "paper_id": "2013_jofi.12108",
+      "status": "success",
+      "conclusion_header": "V. Conclusion",
+      "opening": {
+        "verbatim": "This paper shows that q-based measures of the diversi\ufb01cation discount are",
+        "classification": "other",
+        "paper_id": "2013_jofi.12108"
+      },
+      "limitations": [],
+      "policy_implications": [],
+      "forward_pointers": [
+        "M&A Accounting and the Diversi\ufb01cation Discount\n239\ndiscount estimated with q-based methods. The results cast serious doubt on\nthese widely used methods of measuring the diversi\ufb01cation discount.\nMeasures based on market-to-sales ratios are not affected by M&A account-\ning. Further research is needed to explain the difference between the goodwill-\nadjusted estimate of the discount and estimates based on market-to-sales\nratios.\nThe measurement bias related to M&A accounting could have further im-\np..."
+      ],
+      "closing_sentence": "Initial submission: November 6, 2010; Final version received: July 21, 2013\nEditor: Campbell Harvey",
+      "closing_type": "other"
+    }
+  ],
+  "aggregate": {
+    "opening_patterns": {
+      "categories": {
+        "other": {
+          "count": 37,
+          "examples": [
+            {
+              "paper_id": "2013_jofi.12056",
+              "verbatim": "We show theoretically and empirically that aggregate risk affects \ufb01rms\u2019"
+            },
+            {
+              "paper_id": "2013_jofi.12109",
+              "verbatim": "Combining novel hand-collected data on the timing of merger negotiations"
+            },
+            {
+              "paper_id": "2013_jofi.12019",
+              "verbatim": "The enactment of antitakeover laws is shrouded in controversy and is vig-"
+            },
+            {
+              "paper_id": "2013_jofi.12085",
+              "verbatim": "There has been a long-standing intuition in the executive compensation liter-"
+            },
+            {
+              "paper_id": "2013_jofi.12069",
+              "verbatim": "This paper addresses two questions regarding executive compensation: (1)"
+            }
+          ]
+        },
+        "this_paper_studies": {
+          "count": 6,
+          "examples": [
+            {
+              "paper_id": "2013_jofi.12080",
+              "verbatim": "This paper provides a highly tractable framework for studying optimal trad-"
+            },
+            {
+              "paper_id": "2013_jofi.12081",
+              "verbatim": "This paper presents an international asset pricing model that endogenizes"
+            },
+            {
+              "paper_id": "2013_jofi.12121",
+              "verbatim": "This paper studies the problem of an investor interested in forming optimal"
+            },
+            {
+              "paper_id": "2013_jofi.12052",
+              "verbatim": "This paper provides the \ufb01rst large sample evidence on the patterns and"
+            },
+            {
+              "paper_id": "2013_jofi.12026",
+              "verbatim": "This paper develops a novel approach to measuring income diversion. Using"
+            }
+          ]
+        },
+        "in_this_paper_we": {
+          "count": 4,
+          "examples": [
+            {
+              "paper_id": "2013_jofi.12083",
+              "verbatim": "In this paper, we use price deviations from asset fundamentals as a measure"
+            },
+            {
+              "paper_id": "2013_jofi.12057",
+              "verbatim": "In this paper, we examine the organizational structure of the risk manage-"
+            },
+            {
+              "paper_id": "2013_jofi.12042",
+              "verbatim": "In this paper, we study the real effects of \ufb01nancial shocks in the context"
+            },
+            {
+              "paper_id": "2013_jofi.12032",
+              "verbatim": "In this paper, we study the relative pricing of TIPS and Treasury bonds."
+            }
+          ]
+        }
+      },
+      "total_with_identified_patterns": 47,
+      "note": "Each paper's first sentence of the conclusion body classified"
+    },
+    "limitation_patterns": {
+      "total_papers_with_limitations_in_conclusion": 5,
+      "total_limitation_paragraphs": 5,
+      "specific_vs_generic": {
+        "specific": 0,
+        "generic": 5,
+        "note": "Specific = names the limitation (data/method/sample). Generic = vague acknowledgement"
+      },
+      "language_patterns": {},
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12080",
+          "verbatim": "This paper provides a highly tractable framework for studying optimal trad-\ning strategies in the presence of several return predictors, risk and correlation\nconsiderations, as well as transaction costs. We derive an explicit closed-form\nsolution for the optimal trading policy, which gives rise to several intuitive\nresults. The optimal portfolio tracks an aim portfolio, which is analogous to\nthe optimal portfolio in the absence of trading costs in its trade-off between\nrisk and return, but is di..."
+        },
+        {
+          "paper_id": "2013_jofi.12132",
+          "verbatim": "This paper employs a new approach using option prices to estimate the value\nof the shareholder voting rights embedded in the stock price. The method does\nso by synthesizing a nonvoting share using put-call parity, and by comparing\nits price to that of the underlying stock. The method allows for the estimation\nof the value of voting rights for a large number of stocks at any point in time.\nEmpirically, we \ufb01nd our measure to be positive and increasing with the\nexpected life of the synthetic stocks..."
+        },
+        {
+          "paper_id": "2013_jofi.12053",
+          "verbatim": "1838\nThe Journal of Finance R\n\u20dd\ndriven by shocks that affect the FX market as a whole rather than individ-\nual FX rates. The large liquidity comovements across markets that we doc-\nument imply that the FX market is likely to become illiquid precisely when\nthe U.S. equity and bond markets are illiquid, impairing the ef\ufb01cacy of inter-\nnational and cross-asset class diversi\ufb01cation as a means of reducing liquidity\nrisk.\nSecond, we analyze the impact of liquidity risk on carry trades. During our\nsamp..."
+        },
+        {
+          "paper_id": "2013_jofi.12046",
+          "verbatim": "Our analysis opens up the black box of internal capital markets and tests\npredictions of theories linking managerial power and connections to budget\nallocations. We provide some of the \ufb01rst empirical evidence that, although all\nmanagers use the standardized budgeting process to build buffers into their\nbudgets, units run by more powerful and better connected managers obtain\nsubstantially larger capital allocations at times of \ufb01rm-wide \ufb01nancial slack. It\nis thus in the wake of ad hoc cash windfal..."
+        },
+        {
+          "paper_id": "2013_jofi.12024",
+          "verbatim": "This paper uses a proprietary data set to study decentralization in invest-\nment management in the U.K. pension fund industry from 1984 to 2004. Over\nthis time period, most pension fund sponsors shifted from employing balanced\nmanagers, who invest across all asset classes, to more specialist managers,\nwho specialize in a small number of asset classes, often just one. In addition,\nthese sponsors shifted from a single manager (typically, balanced) to competing\nmultiple managers (balanced, speciali..."
+        }
+      ],
+      "all_verbatim": [
+        {
+          "paper_id": "2013_jofi.12080",
+          "verbatim": "This paper provides a highly tractable framework for studying optimal trad-\ning strategies in the presence of several return predictors, risk and correlation\nconsiderations, as well as transaction costs. We derive an explicit closed-form\nsolution for the optimal trading policy, which gives rise to several intuitive\nresults. The optimal portfolio tracks an aim portfolio, which is analogous to\nthe optimal portfolio in the absence of trading costs in its trade-off between\nrisk and return, but is di..."
+        },
+        {
+          "paper_id": "2013_jofi.12132",
+          "verbatim": "This paper employs a new approach using option prices to estimate the value\nof the shareholder voting rights embedded in the stock price. The method does\nso by synthesizing a nonvoting share using put-call parity, and by comparing\nits price to that of the underlying stock. The method allows for the estimation\nof the value of voting rights for a large number of stocks at any point in time.\nEmpirically, we \ufb01nd our measure to be positive and increasing with the\nexpected life of the synthetic stocks..."
+        },
+        {
+          "paper_id": "2013_jofi.12053",
+          "verbatim": "1838\nThe Journal of Finance R\n\u20dd\ndriven by shocks that affect the FX market as a whole rather than individ-\nual FX rates. The large liquidity comovements across markets that we doc-\nument imply that the FX market is likely to become illiquid precisely when\nthe U.S. equity and bond markets are illiquid, impairing the ef\ufb01cacy of inter-\nnational and cross-asset class diversi\ufb01cation as a means of reducing liquidity\nrisk.\nSecond, we analyze the impact of liquidity risk on carry trades. During our\nsamp..."
+        },
+        {
+          "paper_id": "2013_jofi.12046",
+          "verbatim": "Our analysis opens up the black box of internal capital markets and tests\npredictions of theories linking managerial power and connections to budget\nallocations. We provide some of the \ufb01rst empirical evidence that, although all\nmanagers use the standardized budgeting process to build buffers into their\nbudgets, units run by more powerful and better connected managers obtain\nsubstantially larger capital allocations at times of \ufb01rm-wide \ufb01nancial slack. It\nis thus in the wake of ad hoc cash windfal..."
+        },
+        {
+          "paper_id": "2013_jofi.12024",
+          "verbatim": "This paper uses a proprietary data set to study decentralization in invest-\nment management in the U.K. pension fund industry from 1984 to 2004. Over\nthis time period, most pension fund sponsors shifted from employing balanced\nmanagers, who invest across all asset classes, to more specialist managers,\nwho specialize in a small number of asset classes, often just one. In addition,\nthese sponsors shifted from a single manager (typically, balanced) to competing\nmultiple managers (balanced, speciali..."
+        }
+      ]
+    },
+    "policy_implication_patterns": {
+      "total_papers_with_policy_implications": 20,
+      "total_policy_paragraphs": 22,
+      "confident_vs_suggestive": {
+        "confident": 3,
+        "suggestive": 6,
+        "note": "Confident = should/must/ought. Suggestive = suggest/imply/may/could"
+      },
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12056",
+          "verbatim": "We show theoretically and empirically that aggregate risk affects \ufb01rms\u2019\nchoice between cash and credit lines. Our results show a negative, statisti-\ncally signi\ufb01cant, and economically large effect of systematic risk exposure on\nthe fraction of total liquidity that is held via credit lines. We also measure\ntime-series changes in aggregate volatility using VIX, and show that \ufb01rms\ntend to hold more cash and initiate fewer credit lines when aggregate risk\nrises. Finally, we report results that sugge..."
+        },
+        {
+          "paper_id": "2013_jofi.12056",
+          "verbatim": "2110\nThe Journal of Finance R\n\u20dd\ndecision to manage liquidity needs through cash holdings or lines of credit\nshould be affected by unexpected shocks to capital of its relation bank(s), espe-\ncially during crises (when other better-capitalized banks also \ufb01nd it dif\ufb01cult to\noffer further lines of credit given heightened aggregate risk levels). Finally, the\nanticipation of government bailouts during aggregate crises can lead to ex-ante\nunderinvestment in bank capital, generate moral hazard in the fo..."
+        },
+        {
+          "paper_id": "2013_jofi.12085",
+          "verbatim": "There has been a long-standing intuition in the executive compensation liter-\nature that the extent to which a CEO\u2019s compensation is long-term or short-term\nwill affect the investment and effort allocation decisions of the CEO. In fact,\nthis is the main reason for the enormous attention devoted\u2014both in research\nand in policy discussions\u2014to the issue of possibly inef\ufb01cient \u201cshort-termism\u201d\nin executive compensation. However, lacking an empirical measure that quan-\nti\ufb01es the extent to which compens..."
+        },
+        {
+          "paper_id": "2013_jofi.12069",
+          "verbatim": "Optimal CEO Compensation with Search\n2047\nto \ufb01rm value depends positively on \ufb01rm idiosyncratic risks and negatively on\n\ufb01rm systematic risks.\nA natural extension of the current study is to investigate whether the model\npredictions hold for executive compensation practices worldwide. For example,\nOxelheim, Wihlborg, and Zhang (2010) show that macroeconomic in\ufb02uences on\nSwedish CEOs\u2019 compensation are substantial. It would be relevant to investi-\ngate how \ufb01rms\u2019 systematic and idiosyncratic risks aff..."
+        },
+        {
+          "paper_id": "2013_jofi.12080",
+          "verbatim": "This paper provides a highly tractable framework for studying optimal trad-\ning strategies in the presence of several return predictors, risk and correlation\nconsiderations, as well as transaction costs. We derive an explicit closed-form\nsolution for the optimal trading policy, which gives rise to several intuitive\nresults. The optimal portfolio tracks an aim portfolio, which is analogous to\nthe optimal portfolio in the absence of trading costs in its trade-off between\nrisk and return, but is di..."
+        },
+        {
+          "paper_id": "2013_jofi.12035",
+          "verbatim": "Pricing Model Performance and the Two-Pass CSR Methodology\n2647\ndifferences between these two models are not reliably different from zero,\nhowever, regardless of whether OLS or GLS estimation is employed, and\nregardless of whether the zero-beta rate is constrained to equal the risk-\nfree rate. The durable goods consumption model of Yogo (2006) is compet-\nitive with FF3 and ICAPM in the main analysis, but its performance de-\nclines dramatically when we impose economic restrictions on the zero-bet..."
+        },
+        {
+          "paper_id": "2013_jofi.12053",
+          "verbatim": "1838\nThe Journal of Finance R\n\u20dd\ndriven by shocks that affect the FX market as a whole rather than individ-\nual FX rates. The large liquidity comovements across markets that we doc-\nument imply that the FX market is likely to become illiquid precisely when\nthe U.S. equity and bond markets are illiquid, impairing the ef\ufb01cacy of inter-\nnational and cross-asset class diversi\ufb01cation as a means of reducing liquidity\nrisk.\nSecond, we analyze the impact of liquidity risk on carry trades. During our\nsamp..."
+        },
+        {
+          "paper_id": "2013_jofi.12030",
+          "verbatim": "Reverse Survivorship Bias\n811\nin, the (positive) direct survivorship bias decreases but the (negative) reverse\nsurvivorship bias begins to drag fund-speci\ufb01c alpha estimates down. When all\ndead funds are in, the mean alpha estimate is too low by approximately 60\nbasis points per year.\nThe question of whether any active fund managers have valuable information\nis a central question in the \ufb01eld of empirical asset pricing. Although the aver-\nage actively managed dollar must lose money because of the ..."
+        },
+        {
+          "paper_id": "2013_jofi.12046",
+          "verbatim": "Our analysis opens up the black box of internal capital markets and tests\npredictions of theories linking managerial power and connections to budget\nallocations. We provide some of the \ufb01rst empirical evidence that, although all\nmanagers use the standardized budgeting process to build buffers into their\nbudgets, units run by more powerful and better connected managers obtain\nsubstantially larger capital allocations at times of \ufb01rm-wide \ufb01nancial slack. It\nis thus in the wake of ad hoc cash windfal..."
+        },
+        {
+          "paper_id": "2013_jofi.12091",
+          "verbatim": "1374\nThe Journal of Finance R\n\u20dd\n\ufb01nancial sector. Azteca was probably competing for clients with existing MFIs\nand credit unions. Thus, the impact on the economic outcomes we observe could\nhave stemmed from the access to credit and savings provided by Azteca, or by\na number of other \ufb01nancial institutions.30 Nevertheless, our evidence suggests\nthat improving access to low-income households has a signi\ufb01cant impact on\nboth the labor market and income levels.\nOverall, these \ufb01ndings indicate that acce..."
+        },
+        {
+          "paper_id": "2013_jofi.12031",
+          "verbatim": "We present a new model of shadow banking that describes securitization\nwithout any risk transfer outside the core banks. Securitization allows banks\nto diversify idiosyncratic risk while concentrating their exposure to systematic\nrisk. This process enables them to expand their balance sheets by essentially\nfunding carry trades with riskless debt. When all risks are recognized ex ante,\nthis market ef\ufb01ciently allocates them to risk-neutral \ufb01nancial intermediaries\nand expands opportunities for insu..."
+        },
+        {
+          "paper_id": "2013_jofi.12047",
+          "verbatim": "The results in this paper suggest that both the business cycle and investor\nsentiment have signi\ufb01cant and independent effects on the cost of external\n\ufb01nance. In the introduction, we explain how our \ufb01ndings relate to previous\nstudies in \ufb01nance and economics. We now look ahead to two areas of emerging\nresearch for which our results may be relevant.\nIn a recent paper, Bolton, Chen, and Wang (2013) study the \ufb01nancial manage-\nment (e.g., cash accumulation, investment, equity issuance, risk management..."
+        },
+        {
+          "paper_id": "2013_jofi.12055",
+          "verbatim": "Private and Public Merger Waves\n2215\nproductivity of acquired assets, especially in transactions between public \ufb01rms\nand when public acquirers have higher valuations and stock market liquidity.\nOur paper enhances our understanding of mergers and acquisitions across\ndifferent organization forms and over the business cycle. First, we \ufb01nd that both\nef\ufb01ciency and \ufb01nancial access affect acquisition decisions. Firms with higher\nproductivity are more likely to buy assets and \ufb01rms with lower productivit..."
+        },
+        {
+          "paper_id": "2013_jofi.12082",
+          "verbatim": "This paper constructs a large, detailed, and geographically diverse sample\nof 1,157 buyouts to study the determinants of \ufb01nancial structure in these\nincreasingly important transactions and compare their capital structure to\na matched sample of public companies. We \ufb01nd no cross-sectional relation\nbetween the \ufb01nancial structure of buyouts and matched public \ufb01rms. This\n\ufb01nding is robust to a large number of alternative measures of leverage and\ncontrol samples.\nThe lack of a relation between LBO \ufb01nan..."
+        },
+        {
+          "paper_id": "2013_jofi.12034",
+          "verbatim": "Our paper considers the appropriate discount rate investors should use to\nvalue organization capital. In our model, organization capital is embodied in\nkey talent. As a result, investing in \ufb01rms with high levels of organization\ncapital exposes shareholders to additional risks because shareholders do not\nown all of the cash \ufb02ows from organization capital.\nThe share of cash \ufb02ows from organization capital that shareholders can cap-\nture varies systematically with the outside option of the \ufb01rm\u2019s key..."
+        }
+      ],
+      "all_verbatim": [
+        {
+          "paper_id": "2013_jofi.12056",
+          "verbatim": "We show theoretically and empirically that aggregate risk affects \ufb01rms\u2019\nchoice between cash and credit lines. Our results show a negative, statisti-\ncally signi\ufb01cant, and economically large effect of systematic risk exposure on\nthe fraction of total liquidity that is held via credit lines. We also measure\ntime-series changes in aggregate volatility using VIX, and show that \ufb01rms\ntend to hold more cash and initiate fewer credit lines when aggregate risk\nrises. Finally, we report results that sugge..."
+        },
+        {
+          "paper_id": "2013_jofi.12056",
+          "verbatim": "2110\nThe Journal of Finance R\n\u20dd\ndecision to manage liquidity needs through cash holdings or lines of credit\nshould be affected by unexpected shocks to capital of its relation bank(s), espe-\ncially during crises (when other better-capitalized banks also \ufb01nd it dif\ufb01cult to\noffer further lines of credit given heightened aggregate risk levels). Finally, the\nanticipation of government bailouts during aggregate crises can lead to ex-ante\nunderinvestment in bank capital, generate moral hazard in the fo..."
+        },
+        {
+          "paper_id": "2013_jofi.12085",
+          "verbatim": "There has been a long-standing intuition in the executive compensation liter-\nature that the extent to which a CEO\u2019s compensation is long-term or short-term\nwill affect the investment and effort allocation decisions of the CEO. In fact,\nthis is the main reason for the enormous attention devoted\u2014both in research\nand in policy discussions\u2014to the issue of possibly inef\ufb01cient \u201cshort-termism\u201d\nin executive compensation. However, lacking an empirical measure that quan-\nti\ufb01es the extent to which compens..."
+        },
+        {
+          "paper_id": "2013_jofi.12069",
+          "verbatim": "Optimal CEO Compensation with Search\n2047\nto \ufb01rm value depends positively on \ufb01rm idiosyncratic risks and negatively on\n\ufb01rm systematic risks.\nA natural extension of the current study is to investigate whether the model\npredictions hold for executive compensation practices worldwide. For example,\nOxelheim, Wihlborg, and Zhang (2010) show that macroeconomic in\ufb02uences on\nSwedish CEOs\u2019 compensation are substantial. It would be relevant to investi-\ngate how \ufb01rms\u2019 systematic and idiosyncratic risks aff..."
+        },
+        {
+          "paper_id": "2013_jofi.12080",
+          "verbatim": "This paper provides a highly tractable framework for studying optimal trad-\ning strategies in the presence of several return predictors, risk and correlation\nconsiderations, as well as transaction costs. We derive an explicit closed-form\nsolution for the optimal trading policy, which gives rise to several intuitive\nresults. The optimal portfolio tracks an aim portfolio, which is analogous to\nthe optimal portfolio in the absence of trading costs in its trade-off between\nrisk and return, but is di..."
+        },
+        {
+          "paper_id": "2013_jofi.12035",
+          "verbatim": "Pricing Model Performance and the Two-Pass CSR Methodology\n2647\ndifferences between these two models are not reliably different from zero,\nhowever, regardless of whether OLS or GLS estimation is employed, and\nregardless of whether the zero-beta rate is constrained to equal the risk-\nfree rate. The durable goods consumption model of Yogo (2006) is compet-\nitive with FF3 and ICAPM in the main analysis, but its performance de-\nclines dramatically when we impose economic restrictions on the zero-bet..."
+        },
+        {
+          "paper_id": "2013_jofi.12053",
+          "verbatim": "1838\nThe Journal of Finance R\n\u20dd\ndriven by shocks that affect the FX market as a whole rather than individ-\nual FX rates. The large liquidity comovements across markets that we doc-\nument imply that the FX market is likely to become illiquid precisely when\nthe U.S. equity and bond markets are illiquid, impairing the ef\ufb01cacy of inter-\nnational and cross-asset class diversi\ufb01cation as a means of reducing liquidity\nrisk.\nSecond, we analyze the impact of liquidity risk on carry trades. During our\nsamp..."
+        },
+        {
+          "paper_id": "2013_jofi.12030",
+          "verbatim": "Reverse Survivorship Bias\n811\nin, the (positive) direct survivorship bias decreases but the (negative) reverse\nsurvivorship bias begins to drag fund-speci\ufb01c alpha estimates down. When all\ndead funds are in, the mean alpha estimate is too low by approximately 60\nbasis points per year.\nThe question of whether any active fund managers have valuable information\nis a central question in the \ufb01eld of empirical asset pricing. Although the aver-\nage actively managed dollar must lose money because of the ..."
+        },
+        {
+          "paper_id": "2013_jofi.12046",
+          "verbatim": "Our analysis opens up the black box of internal capital markets and tests\npredictions of theories linking managerial power and connections to budget\nallocations. We provide some of the \ufb01rst empirical evidence that, although all\nmanagers use the standardized budgeting process to build buffers into their\nbudgets, units run by more powerful and better connected managers obtain\nsubstantially larger capital allocations at times of \ufb01rm-wide \ufb01nancial slack. It\nis thus in the wake of ad hoc cash windfal..."
+        },
+        {
+          "paper_id": "2013_jofi.12091",
+          "verbatim": "1374\nThe Journal of Finance R\n\u20dd\n\ufb01nancial sector. Azteca was probably competing for clients with existing MFIs\nand credit unions. Thus, the impact on the economic outcomes we observe could\nhave stemmed from the access to credit and savings provided by Azteca, or by\na number of other \ufb01nancial institutions.30 Nevertheless, our evidence suggests\nthat improving access to low-income households has a signi\ufb01cant impact on\nboth the labor market and income levels.\nOverall, these \ufb01ndings indicate that acce..."
+        },
+        {
+          "paper_id": "2013_jofi.12031",
+          "verbatim": "We present a new model of shadow banking that describes securitization\nwithout any risk transfer outside the core banks. Securitization allows banks\nto diversify idiosyncratic risk while concentrating their exposure to systematic\nrisk. This process enables them to expand their balance sheets by essentially\nfunding carry trades with riskless debt. When all risks are recognized ex ante,\nthis market ef\ufb01ciently allocates them to risk-neutral \ufb01nancial intermediaries\nand expands opportunities for insu..."
+        },
+        {
+          "paper_id": "2013_jofi.12047",
+          "verbatim": "The results in this paper suggest that both the business cycle and investor\nsentiment have signi\ufb01cant and independent effects on the cost of external\n\ufb01nance. In the introduction, we explain how our \ufb01ndings relate to previous\nstudies in \ufb01nance and economics. We now look ahead to two areas of emerging\nresearch for which our results may be relevant.\nIn a recent paper, Bolton, Chen, and Wang (2013) study the \ufb01nancial manage-\nment (e.g., cash accumulation, investment, equity issuance, risk management..."
+        },
+        {
+          "paper_id": "2013_jofi.12055",
+          "verbatim": "Private and Public Merger Waves\n2215\nproductivity of acquired assets, especially in transactions between public \ufb01rms\nand when public acquirers have higher valuations and stock market liquidity.\nOur paper enhances our understanding of mergers and acquisitions across\ndifferent organization forms and over the business cycle. First, we \ufb01nd that both\nef\ufb01ciency and \ufb01nancial access affect acquisition decisions. Firms with higher\nproductivity are more likely to buy assets and \ufb01rms with lower productivit..."
+        },
+        {
+          "paper_id": "2013_jofi.12082",
+          "verbatim": "This paper constructs a large, detailed, and geographically diverse sample\nof 1,157 buyouts to study the determinants of \ufb01nancial structure in these\nincreasingly important transactions and compare their capital structure to\na matched sample of public companies. We \ufb01nd no cross-sectional relation\nbetween the \ufb01nancial structure of buyouts and matched public \ufb01rms. This\n\ufb01nding is robust to a large number of alternative measures of leverage and\ncontrol samples.\nThe lack of a relation between LBO \ufb01nan..."
+        },
+        {
+          "paper_id": "2013_jofi.12034",
+          "verbatim": "Our paper considers the appropriate discount rate investors should use to\nvalue organization capital. In our model, organization capital is embodied in\nkey talent. As a result, investing in \ufb01rms with high levels of organization\ncapital exposes shareholders to additional risks because shareholders do not\nown all of the cash \ufb02ows from organization capital.\nThe share of cash \ufb02ows from organization capital that shareholders can cap-\nture varies systematically with the outside option of the \ufb01rm\u2019s key..."
+        },
+        {
+          "paper_id": "2013_jofi.12020",
+          "verbatim": "Much of our understanding of creditor rights is based on the notion that bet-\nter enforcement of contracts reduces borrowing costs, thereby relaxing \ufb01nancial\nconstraints. The economic justi\ufb01cation for this view is that strengthening credi-\ntor rights expands the contract space, which constitutes a Pareto improvement.\nIn this paper, we investigate the effect of strengthening creditor rights in India\non \ufb01rms\u2019 \ufb01nancial policies. We \ufb01nd that an increase in the rights of secured\ncreditors led to a re..."
+        },
+        {
+          "paper_id": "2013_jofi.12094",
+          "verbatim": "This study has shown that \ufb01rms do not make \ufb01nancing decisions in isola-\ntion. Rather, the \ufb01nancing decisions and, to a lesser extent, the characteristics\nof peer \ufb01rms are important determinants of corporate capital structures and\n\ufb01nancial policies. Interdependencies among debt and equity issuances drive\ninterdependencies among leverage ratios. Indeed, peer \ufb01rm behavior has a re-\nmarkably robust and large impact on corporate capital structure, larger than\nany other observable determinant, on aver..."
+        },
+        {
+          "paper_id": "2013_jofi.12042",
+          "verbatim": "In this paper, we study the real effects of \ufb01nancial shocks in the context\nof analyst coverage and corporate policies. We hypothesize that a decrease in\nanalyst coverage increases information asymmetry, and thus increases the cost\nof capital. Consequently, the pro\ufb01tability of projects decreases, so the optimal\namount of investment decreases. Likewise, since the cost of external \ufb01nancing\nincreases both in absolute terms and relative to the cost of internal \ufb01nancing,\nthe optimal amount of external..."
+        },
+        {
+          "paper_id": "2013_jofi.12042",
+          "verbatim": "The Real Effects of Financial Shocks\n1437\nfor smaller \ufb01rms, for \ufb01rms with less analyst coverage, and for \ufb01rms with a\nbigger increase in information asymmetry. Similarly, our results are stronger\nfor \ufb01rms that are \ufb01nancially constrained. Taken as a whole, our results suggest\nthat analysts are important information intermediaries that signi\ufb01cantly affect\ncorporate policies. These results extend our understanding of the real effects\nof \ufb01nancial shocks.\nInitial submission: March 23, 2011; Final vers..."
+        },
+        {
+          "paper_id": "2013_jofi.12032",
+          "verbatim": "The TIPS-Treasury Bond Puzzle\n2189\nexplanation of the persistence of mispricing in \ufb01nancial markets. In particular,\nwe show that TIPS-Treasury mispricing narrows as additional capital \ufb02ows\ninto the hedge fund sector, that TIPS-Treasury mispricing is correlated with\narbitrage mispricing in other markets, and that TIPS-Treasury mispricing can\nbe forecast using measures of changes in aggregate investor wealth.\nFinally, we show that TIPS are almost always too \u201ccheap\u201d relative to Treasury\nbonds. An i..."
+        },
+        {
+          "paper_id": "2013_jofi.12120",
+          "verbatim": "This paper examines one form of offshore tax evasion and its effects on FPI.\nSpeci\ufb01cally, we examine the effects of round tripping tax evasion in U.S. eq-\nuity and debt markets, whereby U.S. individuals route their U.S. investments\nthrough entities in tax havens to appear as if they are foreign investors. Under\nthe economic theory of crime as applied to tax evasion (Becker (1968), Alling-\nham and Sandmo (1972), Slemrod (2007)), investors face a tension between the\nincentives to evade and the lik..."
+        },
+        {
+          "paper_id": "2013_jofi.12123",
+          "verbatim": "This paper explores the association of credit information sharing and bank\nbranch penetration with the incidence and extent of tax evasion across coun-\ntries and \ufb01rms. We \ufb01nd strong evidence that \ufb01rms in countries with deeper\nand more effective systems of credit information sharing and higher bank\nbranch penetration tend to hide a smaller share of their sales and are less\nlikely to evade taxes. This effect is particularly strong for \ufb01rms in small cities\nand for \ufb01rms of smaller size. Furthermore,..."
+        }
+      ]
+    },
+    "forward_pointer_patterns": {
+      "total_papers_with_forward_pointers": 5,
+      "total_forward_paragraphs": 5,
+      "specific_vs_generic": {
+        "specific": 0,
+        "generic": 1,
+        "note": "Specific = names a testable future direction. Generic = 'further research is needed' (anti-pattern)"
+      },
+      "examples": [
+        {
+          "paper_id": "2013_jofi.12132",
+          "verbatim": "This paper employs a new approach using option prices to estimate the value\nof the shareholder voting rights embedded in the stock price. The method does\nso by synthesizing a nonvoting share using put-call parity, and by comparing\nits price to that of the underlying stock. The method allows for the estimation\nof the value of voting rights for a large number of stocks at any point in time.\nEmpirically, we \ufb01nd our measure to be positive and increasing with the\nexpected life of the synthetic stocks..."
+        },
+        {
+          "paper_id": "2013_jofi.12026",
+          "verbatim": "Taxes, Theft, and Firm Performance\n1471\nNext, I \ufb01nd empirical support for the hypothesis that the observed effect\ncomes from managerial diversion rather than from tax evasion per se. For\nsolely owned \ufb01rms managed by their owners, the effect of income diversion on\n\ufb01rm performance is not signi\ufb01cantly different from zero, whereas for \ufb01rms not\nmanaged by their owners, the effect of income diversion on \ufb01rm performance\nis negative and statistically signi\ufb01cant at the 1% level.\nFinally, following Desai,..."
+        },
+        {
+          "paper_id": "2013_jofi.12040",
+          "verbatim": "1544\nThe Journal of Finance R\n\u20dd\ndebate by showing that access to stock market \ufb01nancing matters much more\nfor the R&D investment of small \ufb01rms compared to large \ufb01rms. Given our re-\nsults, together with the \ufb01ndings in Beck et al. (2008) and related studies (e.g.,\nDemirg\u00a8uc\u00b8-Kunt and Maksimovic (1998), Beck, Demirg\u00a8uc\u00b8-Kunt, and Maksi-\nmovic (2005)), it appears that the preponderance of evidence points to \ufb01nancial\ndevelopment disproportionately impacting small \ufb01rms.\nD. Does Financial Architecture M..."
+        },
+        {
+          "paper_id": "2013_jofi.12022",
+          "verbatim": "872\nThe Journal of Finance R\n\u20dd\non income correlation. The proportion of distressed sales should be both more\nstable and smaller on average when income correlation is lower. Further, we\npredict that the reduction in the transaction cost parameter \u03c7 that occurred\nduring the subprime boom must have led to a higher increase in transactions\nin areas with low income correlation. Assessing whether these predictions hold\nin the data could be an interesting avenue for future research.\nWe make a number of..."
+        },
+        {
+          "paper_id": "2013_jofi.12108",
+          "verbatim": "M&A Accounting and the Diversi\ufb01cation Discount\n239\ndiscount estimated with q-based methods. The results cast serious doubt on\nthese widely used methods of measuring the diversi\ufb01cation discount.\nMeasures based on market-to-sales ratios are not affected by M&A account-\ning. Further research is needed to explain the difference between the goodwill-\nadjusted estimate of the discount and estimates based on market-to-sales\nratios.\nThe measurement bias related to M&A accounting could have further im-\np..."
+        }
+      ],
+      "all_verbatim": [
+        {
+          "paper_id": "2013_jofi.12132",
+          "verbatim": "This paper employs a new approach using option prices to estimate the value\nof the shareholder voting rights embedded in the stock price. The method does\nso by synthesizing a nonvoting share using put-call parity, and by comparing\nits price to that of the underlying stock. The method allows for the estimation\nof the value of voting rights for a large number of stocks at any point in time.\nEmpirically, we \ufb01nd our measure to be positive and increasing with the\nexpected life of the synthetic stocks..."
+        },
+        {
+          "paper_id": "2013_jofi.12026",
+          "verbatim": "Taxes, Theft, and Firm Performance\n1471\nNext, I \ufb01nd empirical support for the hypothesis that the observed effect\ncomes from managerial diversion rather than from tax evasion per se. For\nsolely owned \ufb01rms managed by their owners, the effect of income diversion on\n\ufb01rm performance is not signi\ufb01cantly different from zero, whereas for \ufb01rms not\nmanaged by their owners, the effect of income diversion on \ufb01rm performance\nis negative and statistically signi\ufb01cant at the 1% level.\nFinally, following Desai,..."
+        },
+        {
+          "paper_id": "2013_jofi.12040",
+          "verbatim": "1544\nThe Journal of Finance R\n\u20dd\ndebate by showing that access to stock market \ufb01nancing matters much more\nfor the R&D investment of small \ufb01rms compared to large \ufb01rms. Given our re-\nsults, together with the \ufb01ndings in Beck et al. (2008) and related studies (e.g.,\nDemirg\u00a8uc\u00b8-Kunt and Maksimovic (1998), Beck, Demirg\u00a8uc\u00b8-Kunt, and Maksi-\nmovic (2005)), it appears that the preponderance of evidence points to \ufb01nancial\ndevelopment disproportionately impacting small \ufb01rms.\nD. Does Financial Architecture M..."
+        },
+        {
+          "paper_id": "2013_jofi.12022",
+          "verbatim": "872\nThe Journal of Finance R\n\u20dd\non income correlation. The proportion of distressed sales should be both more\nstable and smaller on average when income correlation is lower. Further, we\npredict that the reduction in the transaction cost parameter \u03c7 that occurred\nduring the subprime boom must have led to a higher increase in transactions\nin areas with low income correlation. Assessing whether these predictions hold\nin the data could be an interesting avenue for future research.\nWe make a number of..."
+        },
+        {
+          "paper_id": "2013_jofi.12108",
+          "verbatim": "M&A Accounting and the Diversi\ufb01cation Discount\n239\ndiscount estimated with q-based methods. The results cast serious doubt on\nthese widely used methods of measuring the diversi\ufb01cation discount.\nMeasures based on market-to-sales ratios are not affected by M&A account-\ning. Further research is needed to explain the difference between the goodwill-\nadjusted estimate of the discount and estimates based on market-to-sales\nratios.\nThe measurement bias related to M&A accounting could have further im-\np..."
+        }
+      ]
+    },
+    "closing_sentence_patterns": {
+      "total_closings_classified": 47,
+      "categories": {
+        "other": {
+          "count": 47,
+          "examples": [
+            {
+              "paper_id": "2013_jofi.12056",
+              "verbatim": "Initial submission: July 20, 2010; Final version received: April 10, 2013\nActing Editor: Peter Tufano"
+            },
+            {
+              "paper_id": "2013_jofi.12109",
+              "verbatim": "Who Writes the News?\n289"
+            },
+            {
+              "paper_id": "2013_jofi.12019",
+              "verbatim": "Initial submission: April 1, 2009; Final version received: December 14, 2012\nEditor: Campbell Harvey"
+            },
+            {
+              "paper_id": "2013_jofi.12085",
+              "verbatim": "Initial submission: February 28, 2012; Final version received: May 14, 2013\nEditor: Campbell Harvey"
+            },
+            {
+              "paper_id": "2013_jofi.12069",
+              "verbatim": "Initial submission: May 13, 2010; Final version received: May 10, 2013\nEditor: Campbell Harvey"
+            }
+          ]
+        }
+      },
+      "all_verbatim": [
+        {
+          "paper_id": "2013_jofi.12056",
+          "verbatim": "Initial submission: July 20, 2010; Final version received: April 10, 2013\nActing Editor: Peter Tufano",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12109",
+          "verbatim": "Who Writes the News?\n289",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12019",
+          "verbatim": "Initial submission: April 1, 2009; Final version received: December 14, 2012\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12085",
+          "verbatim": "Initial submission: February 28, 2012; Final version received: May 14, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12069",
+          "verbatim": "Initial submission: May 13, 2010; Final version received: May 10, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12080",
+          "verbatim": "Dynamic Trading with Predictable Returns and Transaction Costs 2333",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12132",
+          "verbatim": "Initial submission: January 24, 2011; Final version received: September 26, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12035",
+          "verbatim": "2648\nThe Journal of Finance R\n\u20dd",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12053",
+          "verbatim": "Initial submission: February 14, 2011; Final version received: March 29, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12133",
+          "verbatim": "Initial submission: August 3, 2011; Final version received: November 4, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12081",
+          "verbatim": "Initial submission: August 29, 2010; Final version received: June 14, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12121",
+          "verbatim": "Initial submission: June 2, 2010; Final version received: September 12, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12030",
+          "verbatim": "Initial submission: May 9, 2011; Final version received: February 28, 2012\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12018",
+          "verbatim": "Initial submission: March 3, 2009; Final version received: January 2, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12046",
+          "verbatim": "1622\nThe Journal of Finance R\n\u20dd",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12052",
+          "verbatim": "2138\nThe Journal of Finance R\n\u20dd",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12084",
+          "verbatim": "Initial submission: November 16, 2011; Final version received: May 28, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12043",
+          "verbatim": "Further analysis\n25 For example, see Armstrong et al. (2011), Easley, Hvidkjaer, and O\u2019Hara (2002), and Mohan-\nram and Rajgopal (2009).\n26 The world market \u03b2 is estimated using the same procedure as the local \u03b2 (see Internet",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12096",
+          "verbatim": "Anatomy of Commodity Futures Risk Premia\n479",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12091",
+          "verbatim": "Initial submission: September 8, 2011; Final version received: June 3, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12031",
+          "verbatim": "Initial submission: June 1, 2011; Final version received: January 7, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12083",
+          "verbatim": "Initial submission: May 31, 2011; Final version received: May 28, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12092",
+          "verbatim": "Initial submission: November 8, 2011; Final version received: June 28, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12021",
+          "verbatim": "Initial submission: June 26, 2009; Final version received: December 20, 2012\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12026",
+          "verbatim": "Initial submission: April 20, 2010; Final version received: December 20, 2012\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12047",
+          "verbatim": "Initial submission: September 27, 2011; Final version received: February 26, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12040",
+          "verbatim": "Law, Stock Markets, and Innovation\n1545",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12023",
+          "verbatim": "Initial submission: January 22, 2010; Final version received: January 17, 2012\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12122",
+          "verbatim": "Initial submission: July 17, 2010; Final version received: September 9, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12057",
+          "verbatim": "Stronger Risk Controls, Lower Risk\n1797",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12055",
+          "verbatim": "Initial submission: September 20, 2010; Final version received: April 1, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12082",
+          "verbatim": "Initial submission: September 13, 2010; Final version received: May 17, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12034",
+          "verbatim": "Initial submission: July 5, 2010; Final version received: January 22, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12020",
+          "verbatim": "Initial submission: June 4, 2009; Final version received: January 2, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12127",
+          "verbatim": "Initial submission: November 9, 2011; Final version received: September 11, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12094",
+          "verbatim": "Initial submission: July 30, 2010; Final version received: June 14, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12042",
+          "verbatim": "Initial submission: March 23, 2011; Final version received: February 12, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12022",
+          "verbatim": "Initial submission: December 10, 2009; Final version received: November 30, 2012\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12032",
+          "verbatim": "Initial submission: January 20, 2012; Final version received: September 24, 2012\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12024",
+          "verbatim": "Initial submission: February 4, 2010; Final version received: December 17, 2012\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12120",
+          "verbatim": "Initial submission: March 22, 2012; Final version received: July 30, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12123",
+          "verbatim": "Why Do Firms Evade Taxes?\n807",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12041",
+          "verbatim": "Initial submission: January 6, 2011; Final version received: February 12, 2013\nEditor: Andrew Ang",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12136",
+          "verbatim": "Initial submission: September 8, 2010; Final version received: August 4, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12068",
+          "verbatim": "Initial submission: April 27, 2010; Final version received: April 25, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12027",
+          "verbatim": "Initial submission: May 16, 2009; Final version received: December 4, 2012\nEditor: Campbell Harvey",
+          "classification": "other"
+        },
+        {
+          "paper_id": "2013_jofi.12108",
+          "verbatim": "Initial submission: November 6, 2010; Final version received: July 21, 2013\nEditor: Campbell Harvey",
+          "classification": "other"
+        }
+      ]
+    }
+  }
+}

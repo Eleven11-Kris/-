@@ -1,0 +1,23 @@
+{
+  "source_section": "Methodology",
+  "paper_count": 39,
+  "mean_length": 28.1,
+  "std_length": 27.6,
+  "top_openers": {
+    "The": 787,
+    "In": 321,
+    "We": 307,
+    "This": 187,
+    "For": 123,
+    "To": 82,
+    "However,": 78,
+    "These": 73,
+    "Panel": 64,
+    "As": 61,
+    "It": 55,
+    "If": 39,
+    "A": 37,
+    "Our": 37,
+    "Finally,": 32
+  }
+}

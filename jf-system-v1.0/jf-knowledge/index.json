@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-07-06",
+  "status": "phase5b_complete",
+  "total_papers": 3123,
+  "domains": {
+    "International Finance": 156,
+    "Household Finance": 55,
+    "Macro-Finance": 93,
+    "Asset Pricing": 1645,
+    "Banking": 567,
+    "Corporate Finance": 479,
+    "Market Microstructure": 77,
+    "Behavioral Finance": 14,
+    "Other": 27,
+    "Accounting": 10
+  },
+  "methods": {
+    "IV": 2897,
+    "Theory Model": 125,
+    "Event Study": 35,
+    "Reduced-form Regression": 38,
+    "DID": 18,
+    "Structural Estimation": 5,
+    "RDD": 2,
+    "Machine Learning": 2,
+    "Lab Experiment": 1
+  },
+  "journals": {
+    "JF": 3094,
+    "QJE": 7,
+    "JFE": 7,
+    "RFS": 3,
+    "REStud": 1,
+    "Econometrica": 8,
+    "JPE": 2,
+    "AER": 1
+  },
+  "year_range": {
+    "min": 2002,
+    "max": 2026
+  }
+}
