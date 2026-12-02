@@ -30,6 +30,12 @@ def test_access_password_rejects_malformed_header():
     assert password_ok("Basic not-base64", "secret") is False
 
 
+def test_access_password_accepts_non_ascii_password():
+    # 中文密码曾触发 compare_digest 的 ASCII 限制，登录后直接 500。
+    assert password_ok(_basic("student", "课堂密码"), "课堂密码") is True
+    assert password_ok(_basic("student", "课堂密码"), "另一组密码") is False
+
+
 def test_health_is_public_for_platform_probe():
     assert auth_required("/api/health", "secret") is False
     assert auth_required("/api/dashboard", "secret") is True

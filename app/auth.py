@@ -32,7 +32,9 @@ def password_ok(header: str, password: str) -> bool:
         _, _, supplied = raw.partition(":")
     except (binascii.Error, UnicodeDecodeError):
         return False
-    return secrets.compare_digest(supplied, password)
+    # compare_digest 对 str 只接受 ASCII；中文密码要先编码成 bytes，
+    # 否则登录后会抛 TypeError，表现为 401 之后紧跟 500。
+    return secrets.compare_digest(supplied.encode("utf-8"), password.encode("utf-8"))
 
 
 class AccessPasswordMiddleware(BaseHTTPMiddleware):
