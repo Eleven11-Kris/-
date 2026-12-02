@@ -1,3 +1,13 @@
+---
+title: 金融计量导师 Agent
+emoji: 📊
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 8000
+pinned: false
+---
+
 # 金融计量导师 Agent
 
 面向高校学生的金融计量学教学 Agent。核心定位是**导师**，不是代做工具：
@@ -517,6 +527,25 @@ OLS           不可用  缺少可用的数值变量
 - 必须走 HTTPS；Basic Auth 在 HTTP 下等于明文传密码。
 - `FIN_ACCESS_PASSWORD` 为空时鉴权关闭，只应在本机使用。
 - Render 免费实例不支持持久盘；需要持久化时选 Starter 及以上。
+
+### Hugging Face Spaces（免费课堂演示）
+
+仓库根目录的 README 已带 Spaces 元数据，`app_port` 指向 8000，`Dockerfile` 直接可用。
+
+1. 打开 <https://huggingface.co/new-space>，SDK 选 **Docker**，模板选 **Blank**。
+2. 在 Space 的 **Settings → Secrets** 设置 `FIN_ACCESS_PASSWORD`；需要 AI 讲解再设置 `FIN_LLM_API_KEY` 等。
+3. 把本仓库推到 Space 的 Git 地址：
+
+```bash
+git remote add hf https://huggingface.co/spaces/<用户名>/<space名>
+git push hf main
+```
+
+推送时用户名是 Hugging Face 用户名，密码是 Hugging Face access token（在 Settings → Access Tokens 创建，不要用登录密码）。
+
+4. Space 自动构建，完成后打开页面，用户名随便填，密码是 `FIN_ACCESS_PASSWORD`。
+
+免费 Spaces 的磁盘是临时的：重启或重建后上传的数据、运行记录、论文会重置；课堂演示够用，正式收集学生作业需要付费持久存储或外部数据库。闲置一段时间后首次访问会唤醒，等待几十秒即可。
 
 ## 上生产要改什么
 

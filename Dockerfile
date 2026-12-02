@@ -19,7 +19,8 @@ COPY jf-system-v1.0 ./jf-system-v1.0
 COPY workspace.py ./
 
 RUN mkdir -p /app/data/uploads /app/data/runs /app/data/papers \
-    /app/data/lineage /app/data/materials /app/data/samples
+    /app/data/lineage /app/data/materials /app/data/samples \
+    && chmod -R 777 /app/data
 
 ENV FIN_STORE_PATH=/app/data/tutor.json \
     FIN_UPLOAD_DIR=/app/data/uploads \
