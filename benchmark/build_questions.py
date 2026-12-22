@@ -500,13 +500,14 @@ def build() -> list[dict]:
         traps=["Hausman/Mundlak 不显著就无条件选 RE"],
     )
 
+    fe_soe, _ = _panel(panel, "investment", ["cf", "q", "soe"])
     add(
-        "q09", "面板", "FE 吸收", "short", "medium", "panel.csv",
-        "在个体固定效应模型中加入 soe（是否国企）。能否估计出 soe 的系数？为什么？如果研究问题必须估计 soe，应该怎么办？",
-        {},
+        "q09", "面板", "FE 吸收", "medium", "medium", "panel.csv",
+        "在个体固定效应模型中加入 soe（是否国企）。报告 cf 的系数，并说明 soe 的系数为什么估不出来。如果研究问题必须估计 soe 的影响，应该怎么办？",
+        {"cf_coef": "cf 的 FE 系数"},
         [
-            _concept("answer", "结论", ["不能", "无法估计", "被吸收"], 35),
-            _concept("why", "原因", ["不随时间变化", "time-invariant", "组内"], 30),
+            _crit("cf_coef", "cf 系数", fe_soe.params["cf"], 0.02, 30),
+            _concept("why", "原因", ["不随时间变化", "组内", "被吸收"], 35),
             _concept("fix", "替代方案", ["随机效应", "RE", "Pooled", "组间"], 25),
             _concept("method", "方法", ["固定效应", "FE"], 10),
         ],
@@ -721,15 +722,16 @@ def build() -> list[dict]:
         ],
     )
 
+    ev_base_1, _, _ = _event(event, "investment", "treat", 2019, (-3, 3))
     add(
-        "q24", "事件研究", "基期选择", "short", "easy", "event.csv",
-        "事件研究为什么通常省略政策前一期（rel=-1）作为基期？如果改成省略 rel=-2，会怎样？",
-        {},
+        "q24", "事件研究", "基期选择", "medium", "medium", "event.csv",
+        "做事件研究（窗口 [-3,3]、基期 -1），报告 rel=0 与 rel=2 的系数。这些系数是相对谁的？为什么通常省略 rel=-1 作为基期？",
+        {"rel0_coef": "rel=0 系数", "rel2_coef": "rel=2 系数"},
         [
-            _concept("why", "原因", ["基准", "共线性", "虚拟变量陷阱"], 35),
-            _concept("coef", "系数含义", ["相对", "基期", "差异"], 30),
-            _concept("change", "换基期", ["重新解释", "不变", "等价"], 25),
-            _concept("limit", "边界", ["不能识别", "水平", "只有相对"], 10),
+            _crit("rel0_coef", "rel=0 系数", ev_base_1.params["es_0"], 0.01, 25),
+            _crit("rel2_coef", "rel=2 系数", ev_base_1.params["es_2"], 0.01, 25),
+            _concept("why", "原因", ["基准", "相对", "共线性"], 30),
+            _concept("limit", "边界", ["水平", "只有相对"], 20),
         ],
     )
 
@@ -803,14 +805,15 @@ def build() -> list[dict]:
         traps=["只看跳跃显著性，不看驱动变量分布"],
     )
 
+    jump_q30 = _rd(rd, "y", 0.0, 0.5).params["_d"]
     add(
-        "q30", "RDD", "模糊断点", "short", "hard", "rd_bunching.csv",
-        "如果 cutoff 处处理概率只是从 0.2 跳到 0.7，而不是从 0 跳到 1，应该用什么方法估计政策效应？",
-        {},
+        "q30", "RDD", "模糊断点", "medium", "hard", "rd.csv",
+        "用 rd.csv 做 sharp RD（带宽 0.5），报告跳跃系数。如果 cutoff 处处理概率只是从 0.2 跳到 0.7，而不是从 0 跳到 1，同样的方法还适用吗？应该用什么方法？",
+        {"jump_coef": "跳跃系数"},
         [
-            _concept("method", "方法", ["模糊断点", "fuzzy RD", "IV", "工具变量"], 50),
-            _concept("why", "原因", ["处理概率", "跳跃", "不完全服从"], 30),
-            _concept("limit", "边界", ["局部", "cutoff", "不能外推"], 20),
+            _crit("jump_coef", "跳跃系数", jump_q30, 0.02, 30),
+            _concept("method", "方法", ["模糊断点", "fuzzy RD", "IV"], 40),
+            _concept("why", "原因", ["处理概率", "不完全服从"], 30),
         ],
     )
 
@@ -955,15 +958,18 @@ def build() -> list[dict]:
     )
 
     # ---------------- 9. 研究设计（5 题）
+    re_q41 = _re(panel, "investment", ["cf", "q"])
+    fe_q41, _ = _panel(panel, "investment", ["cf", "q"])
     add(
-        "q41", "研究设计", "可观测选择", "medium", "hard", "cross_section.csv",
-        "只用 OLS 控制可观测变量来估计处理效应，剩下的主要威胁是什么？匹配/PSM 能解决哪一部分？",
-        {},
+        "q41", "研究设计", "RE 与 FE 对比", "medium", "hard", "panel.csv",
+        "分别估计随机效应与个体固定效应模型。报告 RE 的 cf 系数与聚类标准误、FE 的 cf 系数。",
+        {"re_coef": "RE 的 cf 系数", "re_se": "RE 的聚类标准误", "fe_coef": "FE 的 cf 系数"},
         [
-            _concept("threat", "威胁", ["不可观测", "遗漏变量", "选择"], 40),
-            _concept("psm", "PSM 作用", ["可观测", "平衡", "倾向得分"], 30),
-            _concept("limit", "边界", ["不能解决", "不可观测", "需要 IV/DID/RDD"], 30),
+            _crit("re_coef", "RE 系数", re_q41.params["cf"], 0.02, 30),
+            _crit("re_se", "RE 标准误", re_q41.std_errors["cf"], 0.005, 30),
+            _crit("fe_coef", "FE 系数", fe_q41.params["cf"], 0.02, 40),
         ],
+        traps=["两个系数都不报"],
     )
 
     did_roa = _did(panel, controls=["roa"])
@@ -995,15 +1001,19 @@ def build() -> list[dict]:
         traps=["只看显著性不看偏误方向"],
     )
 
+    ols_q44 = _ols(panel, "investment", ["cf", "q"])
+    fe_q44, _ = _panel(panel, "investment", ["cf", "q"])
     add(
-        "q44", "研究设计", "联立性", "short", "hard", "panel.csv",
-        "leverage 与 investment 可能是同时决定的。为什么这会使得 OLS 系数有偏？应该怎么处理？",
-        {},
+        "q44", "研究设计", "OLS 与 FE 对比", "medium", "hard", "panel.csv",
+        "分别用 OLS（HC1）与个体固定效应估计 investment ~ cf + q。报告两种方法下 cf 的系数与标准误。",
+        {"ols_coef": "OLS 的 cf 系数", "ols_se": "OLS 的 HC1 标准误", "fe_coef": "FE 的 cf 系数", "fe_se": "FE 的聚类标准误"},
         [
-            _concept("problem", "问题", ["联立", "同时决定", "反向因果"], 40),
-            _concept("consequence", "后果", ["有偏", "不一致"], 25),
-            _concept("fix", "处理", ["IV", "工具变量", "2SLS", "联立方程"], 35),
+            _crit("ols_coef", "OLS 系数", ols_q44.params["cf"], 0.02, 25),
+            _crit("ols_se", "OLS 标准误", ols_q44.bse["cf"], 0.01, 25),
+            _crit("fe_coef", "FE 系数", fe_q44.params["cf"], 0.02, 25),
+            _crit("fe_se", "FE 标准误", fe_q44.std_errors["cf"], 0.005, 25),
         ],
+        traps=["两种方法的系数混着报"],
     )
 
     me_fit = _ols(cross, "y", ["x1_measured", "x2", "x3"])
@@ -1021,38 +1031,41 @@ def build() -> list[dict]:
     )
 
     # ---------------- 10. 解释与边界（5 题）
+    fe_q46, _ = _panel(panel, "investment", ["cf", "q"])
+    ci_q46_low = fe_q46.params["cf"] - 1.96 * fe_q46.std_errors["cf"]
+    ci_q46_high = fe_q46.params["cf"] + 1.96 * fe_q46.std_errors["cf"]
     add(
-        "q46", "解释", "因果措辞", "short", "easy", "panel.csv",
-        "某同学看到固定效应系数显著，就写「这证明了 X 对 Y 有因果影响」。这句话的问题是什么？",
-        {},
+        "q46", "解释", "因果措辞", "medium", "medium", "panel.csv",
+        "估计个体固定效应模型，报告 cf 系数 95% 置信区间的上下界。审稿：某同学写「固定效应系数显著，证明了 X 对 Y 有因果影响」，错在哪？",
+        {"ci_low": "cf 的 95% CI 下界", "ci_high": "cf 的 95% CI 上界"},
         [
-            _concept("problem", "问题", ["不能证明", "遗漏变量", "内生", "识别"], 45),
+            _crit("ci_low", "CI 下界", ci_q46_low, 0.02, 20),
+            _crit("ci_high", "CI 上界", ci_q46_high, 0.02, 20),
+            _concept("problem", "问题", ["不能证明", "遗漏变量", "内生"], 30),
             _concept("fe", "FE 作用", ["不随时间变化", "吸收", "不能解决"], 30),
-            _concept("fix", "正确写法", ["相关", "伴随", "不能排除"], 25),
         ],
         penalties=[{"any": ["证明了因果", "就是因果"], "deduct": 20, "reason": "越界因果表述"}],
     )
 
+    fit_q47 = _ols(cross, "y", ["x1", "x2", "x3"])
     add(
-        "q47", "解释", "R²", "short", "easy", "panel.csv",
-        "R²=0.9 是否说明模型很好？请指出至少两个不能只看 R² 的理由。",
-        {},
+        "q47", "解释", "拟合优度", "short", "easy", "cross_section.csv",
+        "估计 y ~ x1 + x2 + x3（HC1），报告 R² 与调整 R²。",
+        {"r2": "R²", "r2_adj": "调整 R²"},
         [
-            _concept("reason1", "理由一", ["过拟合", "变量多", "调整 R²"], 30),
-            _concept("reason2", "理由二", ["因果", "识别", "设定"], 30),
-            _concept("reason3", "理由三", ["残差", "诊断", "外推"], 25),
-            _concept("judge", "判断", ["不能", "不等于"], 15),
+            _crit("r2", "R²", fit_q47.rsquared, 0.02, 60),
+            _crit("r2_adj", "调整 R²", fit_q47.rsquared_adj, 0.02, 40),
         ],
     )
 
+    fit_q48 = _ols(cross, "y", ["x1", "x2", "x3"], cov=None)
     add(
-        "q48", "解释", "p 值", "short", "easy", "panel.csv",
-        "回归得到 p=0.06，是否说明「没有效应」？应该怎么表述？",
-        {},
+        "q48", "解释", "联合显著性", "short", "easy", "cross_section.csv",
+        "估计 y ~ x1 + x2 + x3（常规标准误），报告 F 统计量与 p 值。",
+        {"f_stat": "F 统计量", "f_pvalue": "F 检验 p 值"},
         [
-            _concept("judge", "判断", ["不能", "不显著", "不等于没有"], 40),
-            _concept("why", "原因", ["置信区间", "统计功效", "样本"], 35),
-            _concept("write", "表述", ["证据不足", "不能拒绝", "边际"], 25),
+            _crit("f_stat", "F 统计量", fit_q48.fvalue, 0.5, 50),
+            _crit("f_pvalue", "F 检验 p 值", fit_q48.f_pvalue, 0.05, 50),
         ],
     )
 

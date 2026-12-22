@@ -294,6 +294,12 @@ TOOL_SPECS = [
         ["column", "low", "high"],
     ),
     _fn(
+        "cross_tab",
+        "对两列做交叉计数（例如 treat×post 四个格子各有多少观测），用于 DID 四格检查。",
+        {"column_a": {"type": "string"}, "column_b": {"type": "string"}},
+        ["column_a", "column_b"],
+    ),
+    _fn(
         "winsorized_estimate",
         "先对指定列做分位数缩尾（winsorize），再做 OLS/面板估计；用于异常值敏感性。",
         {
@@ -481,6 +487,15 @@ class Toolbox:
     def _tool_duplicate_rows(self, args: dict) -> dict:
         columns = [str(c) for c in args.get("columns") or []]
         return {"duplicates": int(self.df.duplicated(columns).sum()), "total": int(len(self.df))}
+
+    def _tool_cross_tab(self, args: dict) -> dict:
+        column_a = str(args["column_a"])
+        column_b = str(args["column_b"])
+        table = pd.crosstab(self.df[column_a], self.df[column_b])
+        return {
+            "table": {str(a): {str(b): int(v) for b, v in row.items()} for a, row in table.iterrows()},
+            "total": int(len(self.df)),
+        }
 
     def _tool_count_between(self, args: dict) -> dict:
         column = str(args["column"])
