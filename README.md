@@ -3,6 +3,94 @@
 面向高校学生的金融计量学教学 Agent。核心定位是**导师**，不是代做工具：
 它坚持先问后答、不替学生下结论、所有统计数字来自真实计算。
 
+## 期末作业：金融计量 Harness Agent
+
+> 这一节是期末交付说明。主体是 `harness/` + `benchmark/`；
+> 下面的教学产品是同一套计量引擎的**拓展演示**，不作为期末主体。
+
+### 交付物
+
+| 要求 | 位置 |
+|---|---|
+| 自研 harness 代码（LLM API + Python） | [`harness/`](harness/README.md) |
+| 50 道实证题 + 标准答案 + rubric | [`benchmark/questions.jsonl`](benchmark/questions.jsonl) |
+| 题目设计说明（加分项） | [`benchmark/DESIGN.md`](benchmark/DESIGN.md) |
+| 连续评分规则 | [`benchmark/scorer.py`](benchmark/scorer.py) |
+| 2 组其他架构 + API 对照 | [`eval/baselines.py`](eval/baselines.py)（DeepSeek 直答 / GLM 代码解释器） |
+| 结果汇总 | [`eval/report.md`](eval/report.md) |
+| 原始数据 | `benchmark/data/`（全部为合成数据，无商业数据/HIT 内容） |
+
+### 一分钟看懂架构
+
+```
+题目 + 数据
+   │
+   ├─ harness/agent.py     计划 → 调工具 → 读结果 → 自检 → submit_answer
+   ├─ harness/tools.py     profile / planner / estimate / iv / did / event / rd / merge ...
+   ├─ harness/llm.py       DeepSeek / GLM / OpenAI 兼容 API + token 记账
+   │
+   └─ benchmark/scorer.py  连续评分：数值容差 + 要点覆盖 + 越界扣分
+```
+
+### 运行
+
+```bash
+# 1. 校验 50 题与数据
+python -m harness.cli --dry-run --all
+
+# 2. 跑自研 harness（需要有效的 DEEPSEEK_API_KEY）
+python -m harness.cli --provider deepseek --all
+
+# 3. 跑三套对照（需要 DEEPSEEK_API_KEY 与 GLM_API_KEY）
+python -m eval.run_eval --method all
+
+# 4. 生成汇总报告
+python -m eval.report
+```
+
+Key 放在项目根目录 `.env`，不要提交到 GitHub：
+
+```bash
+DEEPSEEK_API_KEY=...
+GLM_API_KEY=...
+```
+
+### 当前结果
+
+| 系统 | 架构 | 模型 | 平均分 | 总 token | 状态 |
+|---|---|---|---:|---:|---|
+| 自研 harness | 工具调用 ReAct | DeepSeek | 待跑 | — | 需有效 Key |
+| 基线 A | 单轮直答，不用工具 | DeepSeek | 待跑 | — | 需有效 Key |
+| 基线 B | 代码解释器 ReAct | GLM | 待跑 | — | 需 GLM Key |
+| Oracle | 标准答案 | — | **100.00** | 0 | 评分上限校验 |
+
+> Oracle 不是模型，只用来证明「标准答案 + 评分器」自身一致（50/50 满分）。
+
+### 50 题怎么设计
+
+- 10 个能力维度 × 5 题：OLS、面板、IV、DID、事件研究、RDD、诊断、数据处理、
+  研究设计、解释与边界。
+- 29 道短任务 + 12 道长任务 + 9 道中等任务；8 道纯判断/边界题。
+- 数据由固定种子合成，真实参数已知；标准答案用独立参考实现计算，不复用 harness。
+- 题目里埋了弱工具、FE 吸收、平行趋势违背、交错处理、断点堆积、坏控制、
+  测量误差等坑，详见 [`benchmark/DESIGN.md`](benchmark/DESIGN.md)。
+
+### 评分
+
+每题 100 分，支持部分分：
+
+- 数值：容差内满分，3 倍容差内按距离线性给分；
+- 概念：按要点覆盖比例给分；
+- 越界：出现「证明了因果」等表述按 rubric 扣分。
+
+三套系统使用同一个 `scorer.py`，保证可比。
+
+### 与教学产品的关系
+
+`harness/` 复用 `finmetrics/` 的计量引擎，但**不依赖** `app/` 的前端。
+教学产品继续保留：384 道教学练习、四维掌握度、论文流水线、课件检索，
+作为「同一引擎的拓展应用」；期末评分以 harness + 50 题 benchmark 为准。
+
 ## 快速开始
 
 ```bash
