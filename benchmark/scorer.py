@@ -177,6 +177,7 @@ def summarize(rows: list[dict]) -> dict:
     scores = [float(r.get("score", 0)) for r in rows if "score" in r]
     tokens = [int((r.get("usage") or {}).get("total_tokens", 0)) for r in rows]
     costs = [float(r.get("cost_usd", 0) or 0) for r in rows]
+    durations = [float(r.get("duration_s", 0) or 0) for r in rows]
     errors = [r for r in rows if r.get("error")]
     by_category: dict[str, list[float]] = {}
     for row in rows:
@@ -192,6 +193,8 @@ def summarize(rows: list[dict]) -> dict:
         "total_tokens": sum(tokens),
         "mean_tokens": round(sum(tokens) / len(tokens), 1) if tokens else 0.0,
         "total_cost_usd": round(sum(costs), 4),
+        "total_duration_s": round(sum(durations), 1),
+        "mean_duration_s": round(sum(durations) / len(durations), 1) if durations else 0.0,
         "errors": len(errors),
         "by_category": {
             k: round(sum(v) / len(v), 2) for k, v in sorted(by_category.items())

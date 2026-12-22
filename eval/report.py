@@ -32,17 +32,17 @@ def main() -> None:
         return
 
     lines = ["# 期末 benchmark 结果", ""]
-    lines.append("同一套 50 题、同一份数据、同一个连续评分器。")
+    lines.append("同一套 100 题、同一份数据、同一个连续评分器。")
     lines.append("")
-    lines.append("| 方法 | 平均分 | 中位数 | 最低 | 最高 | 总 token | 平均 token | 估算成本(USD) | 错误数 |")
-    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    lines.append("| 方法 | 平均分 | 中位数 | 总 token | 平均 token/题 | 平均耗时/题 | 估算成本(USD) | 错误数 |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
     summaries = {}
     for name, rows in runs.items():
         s = summarize(rows)
         summaries[name] = s
         lines.append(
-            f"| {name} | {s['mean_score']} | {s['median_score']} | {s['min_score']} | "
-            f"{s['max_score']} | {s['total_tokens']} | {s['mean_tokens']} | "
+            f"| {name} | {s['mean_score']} | {s['median_score']} | {s['total_tokens']} | "
+            f"{s['mean_tokens']} | {s.get('mean_duration_s', 0)}s | "
             f"{s.get('total_cost_usd', 0)} | {s['errors']} |"
         )
 
@@ -68,7 +68,6 @@ def main() -> None:
 
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"写入 {OUT}")
-
 
 if __name__ == "__main__":
     main()

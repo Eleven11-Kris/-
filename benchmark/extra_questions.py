@@ -393,7 +393,6 @@ def build_extra() -> list[dict]:
         innovations=["安慰剂检验：样本截到真政策前 + 假政策时点"],
         tools=["did"],
     )
-
     ev_pre3, _, _ = _event(event, "investment", "treat", 2019, (-3, 3))
     add_extra(
         "q68", "DID", "平行趋势旁证", "medium", "hard", "event.csv",
@@ -542,7 +541,8 @@ def build_extra() -> list[dict]:
         ],
         traps=["两份数据报完不比较"],
         innovations=["操纵数据 vs 干净数据的跳跃对照"],
-        tools=["rd"],
+        tools=["rd", "load_dataset"],
+        data_files=["rd.csv", "rd_bunching.csv"],
     )
 
     se_half = _rd(rd, "y", 0.0, 0.5).bse["_d"]

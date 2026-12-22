@@ -200,7 +200,7 @@ def load_provider(name: str = "deepseek", model: str | None = None) -> ProviderC
         model=model or os.environ.get(f"{name.upper()}_MODEL", preset["model"]),
         timeout=int(os.environ.get("HARNESS_LLM_TIMEOUT", "120")),
         temperature=float(os.environ.get("HARNESS_LLM_TEMPERATURE", "0.2")),
-        max_tokens=int(os.environ.get("HARNESS_LLM_MAX_TOKENS", "2400")),
+        max_tokens=int(os.environ.get("HARNESS_LLM_MAX_TOKENS", "3200")),
         input_price=float(os.environ.get(f"{name.upper()}_INPUT_PRICE", preset["input_price"])),
         output_price=float(os.environ.get(f"{name.upper()}_OUTPUT_PRICE", preset["output_price"])),
     )

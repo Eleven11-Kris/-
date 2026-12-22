@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
@@ -224,7 +225,9 @@ TOOL_SPECS = [
     ),
     _fn(
         "did",
-        "双重差分：treat × post。要求四格齐全，并提示平行趋势风险。",
+        "双重差分：treat × post。要求四格齐全，并提示平行趋势风险。"
+        "可选 policy_time：以「时间列 ≥ policy_time」重新构造 post（用于伪政策/安慰剂检验）；"
+        "可选 sample_max_year：只保留时间列 ≤ 该值的样本（用于把样本截到真政策前）。",
         {
             "y": {"type": "string"},
             "treat": {"type": "string"},
@@ -237,8 +240,10 @@ TOOL_SPECS = [
             "time_effects": {"type": "boolean"},
             "se": {"type": "string", "enum": ["nonrobust", "robust", "cluster"]},
             "cluster": {"type": "string"},
+            "policy_time": {"type": "number"},
+            "sample_max_year": {"type": "number"},
         },
-        ["y", "treat", "post", "model"],
+        ["y", "treat", "model"],
     ),
     _fn(
         "event_study",
@@ -325,6 +330,12 @@ TOOL_SPECS = [
         ["left_file", "right_file"],
     ),
     _fn(
+        "load_dataset",
+        "切换到当前目录下的另一个数据文件（跨文件题目用）。返回新文件的形状与列名。",
+        {"file": {"type": "string", "description": "文件名，例如 panel.csv"}},
+        ["file"],
+    ),
+    _fn(
         "submit_answer",
         "提交最终答案。必须包含 answer、values、method、diagnostics、interpretation 五个字段。",
         {
@@ -379,6 +390,19 @@ class Toolbox:
         return result
 
     # ---- 工具实现 ----
+
+    def _tool_load_dataset(self, args: dict) -> dict:
+        name = Path(str(args["file"])).name
+        path = self.data_dir / name
+        if not path.exists():
+            raise ValueError(f"文件不存在：{name}")
+        self._df = pd.read_csv(path)
+        self.data_path = path
+        return {
+            "file": name,
+            "shape": [int(self._df.shape[0]), int(self._df.shape[1])],
+            "columns": [str(c) for c in self._df.columns],
+        }
 
     def _tool_profile_data(self, args: dict) -> dict:
         df = self.df
@@ -441,8 +465,25 @@ class Toolbox:
         return {"analysis": _compact_body(body)}
 
     def _tool_did(self, args: dict) -> dict:
+        frame = self.df
+        time = args.get("time")
+        sample_max_year = args.get("sample_max_year")
+        if sample_max_year is not None and time:
+            if not pd.api.types.is_numeric_dtype(frame[time]):
+                raise ValueError(f"{time} 不是数值型年份，无法按 sample_max_year 筛样本")
+            frame = frame[frame[time].astype(float) <= float(sample_max_year)]
+        policy_time = args.get("policy_time")
+        treat = str(args["treat"])
+        post = str(args.get("post") or "post")
+        if policy_time is not None:
+            if not time:
+                raise ValueError("policy_time 需要同时提供 time 列")
+            if not pd.api.types.is_numeric_dtype(frame[time]):
+                raise ValueError(f"{time} 不是数值型年份，无法按 policy_time 构造 post")
+            frame = frame.copy()
+            frame[post] = (frame[time].astype(float) >= float(policy_time)).astype(int)
         spec = self._spec(args)
-        body = effects.did(self.df, spec, treat=str(args["treat"]), post=str(args["post"]))
+        body = effects.did(frame, spec, treat=treat, post=post)
         return {"analysis": _compact_body(body)}
 
     def _tool_event_study(self, args: dict) -> dict:
@@ -536,15 +577,36 @@ class Toolbox:
         return {"preview": result}
 
     def _tool_submit_answer(self, args: dict) -> dict:
-        # 参数解析失败时（JSON 破损）LLM 客户端会把原文塞进 _raw：
+        # 参数解析失败时（JSON 破损/截断）LLM 客户端会把原文塞进 _raw：
         # 这里抢救一次，尽量把 answer/values 等字段还原出来。
         if "_raw" in args and isinstance(args.get("_raw"), str):
+            raw = args["_raw"]
             try:
-                parsed = json.loads(args["_raw"])
+                parsed = json.loads(raw)
                 if isinstance(parsed, dict):
                     args = {**parsed, **{k: v for k, v in args.items() if k != "_raw"}}
             except Exception:
-                pass
+                # 截断的 JSON：先抠 values 子对象（平衡括号），再抠 answer 字符串
+                match = re.search(r'"values"\s*:\s*\{', raw)
+                if match:
+                    start = match.end() - 1
+                    depth = 0
+                    for i in range(start, len(raw)):
+                        if raw[i] == "{":
+                            depth += 1
+                        elif raw[i] == "}":
+                            depth -= 1
+                            if depth == 0:
+                                try:
+                                    parsed_values = json.loads(raw[start : i + 1])
+                                    if isinstance(parsed_values, dict):
+                                        args["values"] = parsed_values
+                                except Exception:
+                                    pass
+                                break
+                match = re.search(r'"answer"\s*:\s*"((?:[^"\\]|\\.)*)"', raw)
+                if match and not args.get("answer"):
+                    args["answer"] = match.group(1)
         return {
             "submitted": True,
             "answer": str(args.get("answer", "")),

@@ -88,6 +88,9 @@ def _data_summary(paths: list[Path], rows: int = 5) -> str:
 
 
 def direct_answer(question: dict, client: LLMClient, data_dir: Path) -> dict:
+    import time
+
+    started = time.perf_counter()
     usage = Usage()
     trace: list[dict] = []
     try:
@@ -118,6 +121,7 @@ answer、method、diagnostics、interpretation 必须用中文书写。
         return {
             "answer": answer,
             "usage": usage.as_dict(),
+            "duration_s": round(time.perf_counter() - started, 3),
             "trace": trace,
             "error": None if answer else "未能解析出最终 JSON",
         }
@@ -125,6 +129,7 @@ answer、method、diagnostics、interpretation 必须用中文书写。
         return {
             "answer": None,
             "usage": usage.as_dict(),
+            "duration_s": round(time.perf_counter() - started, 3),
             "trace": trace,
             "error": f"{type(exc).__name__}: {exc}",
         }
@@ -161,6 +166,9 @@ def code_interpreter_answer(
     max_steps: int = 3,
     timeout: int = 120,
 ) -> dict:
+    import time
+
+    started = time.perf_counter()
     usage = Usage()
     trace: list[dict] = []
     files = question.get("data_files") or [question["data"]]
@@ -204,6 +212,7 @@ answer_keys（values 的键必须一致）：
                     return {
                         "answer": answer,
                         "usage": usage.as_dict(),
+                        "duration_s": round(time.perf_counter() - started, 3),
                         "trace": trace,
                         "error": None if answer else "final 缺少 values/answer",
                     }
@@ -300,6 +309,7 @@ answer_keys（values 的键必须一致）：
             return {
                 "answer": answer,
                 "usage": usage.as_dict(),
+                "duration_s": round(time.perf_counter() - started, 3),
                 "trace": trace,
                 "error": None if answer else "超过最大步数仍未提交答案",
             }
@@ -307,6 +317,7 @@ answer_keys（values 的键必须一致）：
             return {
                 "answer": None,
                 "usage": usage.as_dict(),
+                "duration_s": round(time.perf_counter() - started, 3),
                 "trace": trace,
                 "error": f"{type(exc).__name__}: {exc}",
             }

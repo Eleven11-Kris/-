@@ -29,6 +29,9 @@ SYSTEM_PROMPT = """你是金融计量学的研究助手。你的任务不是写�
    题目没有明确指定的细节才用你的判断，并在 answer 里说明你做的假设。
 6. 最终必须调用 submit_answer，values 的键必须与题目给出的 answer_keys 完全一致。
 7. answer / method / diagnostics / interpretation 用中文写；数值保留合理精度。
+8. submit_answer 里 answer 与 interpretation 各不超过 100 字、diagnostics 每条不超过 30 字，
+   values 只放数值——不要大段复述结果，过长会导致参数被截断而交白卷。
+9. 跨文件题目先调用 load_dataset 切换数据文件，再用相应工具。
 
 不要输出 markdown 表格作为最终答案；最终答案只通过 submit_answer 提交。"""
 
@@ -81,6 +84,7 @@ class Agent:
             question_id=str(question.get("id", "")),
             provider=self.client.config.name,
         )
+        self.current_answer_keys = question.get("answer_keys") or {}
         usage = Usage()
         try:
             profile = self.toolbox.call("profile_data", {})
@@ -159,6 +163,7 @@ class Agent:
         messages.append(assistant_msg)
 
         final: dict | None = None
+        repair = False
         trace_item: dict[str, Any] = {"step": result.steps, "assistant": response.content, "tools": []}
         for call in response.tool_calls:
             output = self.toolbox.call(call.name, call.arguments)
@@ -181,6 +186,30 @@ class Agent:
                     "diagnostics": output.get("diagnostics", []),
                     "interpretation": output.get("interpretation", ""),
                 }
+                # 自愈重交：有数值要求但 values 为空（通常是被截断/损坏），
+                # 让模型重新只交 values 和一句话，别浪费已算出的数字。
+                if not final["values"] and self.current_answer_keys and result.steps < self.max_steps:
+                    repair = True
+                    final = None
+        # 注意：任何补充消息都必须在全部 tool 结果之后追加，
+        # 否则会违反「tool_calls 之后必须紧跟 tool 消息」的 API 顺序（400）。
+        if final is None:
+            if repair:
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": "你的 values 是空的。请重新调用 submit_answer，只提交 values"
+                        f"（键：{json.dumps(list(self.current_answer_keys), ensure_ascii=False)}）"
+                        "和不超过 50 字的一句 answer，不要写长文本。",
+                    }
+                )
+            elif result.steps >= self.max_steps - 1:
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": "这是最后一步：必须立即调用 submit_answer 提交最终答案，不要再调用其他工具。",
+                    }
+                )
         result.trace.append(trace_item)
         return final
 
@@ -236,6 +265,8 @@ class Agent:
         else:
             key_block = "本题没有 answer_keys：这是纯概念/判断题，不要调用任何计算工具。"
             tool_hint = "直接基于计量学知识调用 submit_answer 作答，answer 与 interpretation 用中文把要点写全。"
+        if len(files) > 1:
+            tool_hint += f"\n本题目涉及多个数据文件（{files}）：跨文件时先调用 load_dataset 切换，注意每个分析用题目指定的那个文件。"
         return f"""数据文件：{files}
 数据规模：{profile.get("shape")}
 列名：{columns}

@@ -57,6 +57,7 @@ def run_direct(questions: list[dict], provider: str, model: str | None) -> list[
             "category": q["category"],
             "answer": result["answer"],
             "usage": result["usage"],
+            "duration_s": result.get("duration_s", 0.0),
             "cost_usd": round(client.config.cost(Usage(**result["usage"])), 6),
             "trace": result["trace"],
             "error": result["error"],
@@ -79,6 +80,7 @@ def run_code(questions: list[dict], provider: str, model: str | None, max_steps:
             "category": q["category"],
             "answer": result["answer"],
             "usage": result["usage"],
+            "duration_s": result.get("duration_s", 0.0),
             "cost_usd": round(client.config.cost(Usage(**result["usage"])), 6),
             "trace": result["trace"],
             "error": result["error"],
@@ -109,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--code-model", default=None)
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--question", default=None)
-    parser.add_argument("--max-steps", type=int, default=8)
+    parser.add_argument("--max-steps", type=int, default=10)
     parser.add_argument("--protocol", choices=["tools", "json"], default="tools")
     args = parser.parse_args(argv)
 
