@@ -13,7 +13,7 @@
 | 要求 | 位置 |
 |---|---|
 | 自研 harness 代码（LLM API + Python） | [`harness/`](harness/README.md) |
-| 50 道实证题 + 标准答案 + rubric | [`benchmark/questions.jsonl`](benchmark/questions.jsonl) |
+| 100 道实证题 + 标准答案 + rubric | [`benchmark/questions.jsonl`](benchmark/questions.jsonl) |
 | 题目设计说明（加分项） | [`benchmark/DESIGN.md`](benchmark/DESIGN.md) |
 | 连续评分规则 | [`benchmark/scorer.py`](benchmark/scorer.py) |
 | 2 组其他架构 + API 对照 | [`eval/baselines.py`](eval/baselines.py)（DeepSeek 直答 / GLM 代码解释器） |
@@ -35,7 +35,7 @@
 ### 运行
 
 ```bash
-# 1. 校验 50 题与数据
+# 1. 校验 100 题与数据
 python -m harness.cli --dry-run --all
 
 # 2. 跑自研 harness（需要有效的 DEEPSEEK_API_KEY）
@@ -55,6 +55,12 @@ DEEPSEEK_API_KEY=...
 GLM_API_KEY=...
 ```
 
+Key 读取规则（`eval/run_all.sh` 会自动规整）：
+
+- `.env` 里的 `DEEPSEEK_API_KEY` / `GLM_API_KEY` 优先；
+- 只配了 `FIN_LLM_API_KEY`（且 `FIN_LLM_BASE_URL` 指向 DeepSeek）也能跑，脚本会把它转成 `DEEPSEEK_API_KEY`，并覆盖 shell 里残留的旧 Key；
+- 没有 GLM Key 时，代码解释器基线自动退回 DeepSeek（对照仍是三套架构，但 API 相同；要完全符合「不同架构 + 不同 API」的对照要求，请再补一个 `GLM_API_KEY`）。
+
 ### 当前结果
 
 | 系统 | 架构 | 模型 | 平均分 | 总 token | 状态 |
@@ -64,16 +70,18 @@ GLM_API_KEY=...
 | 基线 B | 代码解释器 ReAct | GLM | 待跑 | — | 需 GLM Key |
 | Oracle | 标准答案 | — | **100.00** | 0 | 评分上限校验 |
 
-> Oracle 不是模型，只用来证明「标准答案 + 评分器」自身一致（50/50 满分）。
+> Oracle 不是模型，只用来证明「标准答案 + 评分器」自身一致（100/100 满分）。
 
-### 50 题怎么设计
+### 100 题怎么设计
 
-- 10 个能力维度 × 5 题：OLS、面板、IV、DID、事件研究、RDD、诊断、数据处理、
+- 10 个能力维度 × 10 题：OLS、面板、IV、DID、事件研究、RDD、诊断、数据处理、
   研究设计、解释与边界。
-- 29 道短任务 + 12 道长任务 + 9 道中等任务；8 道纯判断/边界题。
+- 前 50 题是基础实证题；后 50 题（q51–q100）专注坑点与创新：审稿纠错、
+  多口径对比（三种 SE / 强弱工具 / 两种带宽 / DID vs 事件研究）、伪政策安慰剂、
+  数据陷阱（四格缺失、AR 残差、截断样本）、capstone 综合题。
 - 数据由固定种子合成，真实参数已知；标准答案用独立参考实现计算，不复用 harness。
-- 题目里埋了弱工具、FE 吸收、平行趋势违背、交错处理、断点堆积、坏控制、
-  测量误差等坑，详见 [`benchmark/DESIGN.md`](benchmark/DESIGN.md)。
+- 每道题带 `tools` 字段（所需 harness 工具）与 `innovations` 字段（创新点），
+  并有测试保证所有标注工具都在工具箱内——100 题对 harness 全部可解。
 
 ### 评分
 
@@ -89,7 +97,7 @@ GLM_API_KEY=...
 
 `harness/` 复用 `finmetrics/` 的计量引擎，但**不依赖** `app/` 的前端。
 教学产品继续保留：384 道教学练习、四维掌握度、论文流水线、课件检索，
-作为「同一引擎的拓展应用」；期末评分以 harness + 50 题 benchmark 为准。
+作为「同一引擎的拓展应用」；期末评分以 harness + 100 题 benchmark 为准。
 
 ## 快速开始
 

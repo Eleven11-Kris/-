@@ -140,8 +140,10 @@ PROVIDERS = {
         "base_url": "https://open.bigmodel.cn/api/paas/v4",
         "model": "glm-4-flash",
         "key_env": ("GLM_API_KEY", "ZHIPU_API_KEY"),
-        "input_price": 0.0,
-        "output_price": 0.0,
+        # glm-4-air 约 ¥0.5/百万 token（智谱定价），按 1 USD ≈ 7.1 CNY 折算为美元估算；
+        # 可用 GLM_INPUT_PRICE / GLM_OUTPUT_PRICE 覆盖精确值。
+        "input_price": 0.07,
+        "output_price": 0.07,
     },
     "openai": {
         "base_url": "https://api.openai.com/v1",
@@ -287,7 +289,15 @@ class LLMClient:
             try:
                 args = json.loads(raw_args) if isinstance(raw_args, str) else dict(raw_args)
             except json.JSONDecodeError:
-                args = {"_raw": raw_args}
+                # 模型偶尔输出破损 JSON：先试着从字符串里抠出最外层的 { ... }
+                start, end = raw_args.find("{"), raw_args.rfind("}")
+                if start >= 0 and end > start:
+                    try:
+                        args = json.loads(raw_args[start : end + 1])
+                    except json.JSONDecodeError:
+                        args = {"_raw": raw_args}
+                else:
+                    args = {"_raw": raw_args}
             calls.append(
                 ToolCall(
                     id=str(tc.get("id") or f"call_{len(calls)}"),

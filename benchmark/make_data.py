@@ -33,6 +33,7 @@ def make_panel(
     dynamic: bool = False,
     pretrend: bool = False,
     missing: bool = True,
+    ar: float = 0.0,
 ) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     alpha = rng.normal(0, 1.0, n_firms)
@@ -44,6 +45,7 @@ def make_panel(
 
     rows = []
     for i in range(n_firms):
+        prev_eps = 0.0  # AR(1) 残差状态，每个企业独立
         for t_idx, year in enumerate(YEARS):
             cf = 0.08 + 0.015 * (size[i] - 10) + 0.02 * alpha[i] + rng.normal(0, 0.03)
             q = 1.2 + 0.05 * (size[i] - 10) - 0.3 * cf + 0.2 * alpha[i] + rng.normal(0, 0.2)
@@ -66,8 +68,9 @@ def make_panel(
                 + 0.4 * alpha[i]
                 + YEAR_EFFECT[year]
                 + 0.04 * risk
-                + rng.normal(0, 0.02)
+                + prev_eps
             )
+            prev_eps = ar * prev_eps + rng.normal(0, 0.02)  # 下一期的 AR 分量
             post = 1 if year >= 2019 else 0
             policy = int(treat[i] * post)
             if dynamic:
@@ -84,6 +87,11 @@ def make_panel(
                 0.3
                 + 0.30 * shock[industry_idx[i], t_idx]
                 + rng.normal(0, 0.02)
+            )
+            peer_leverage2 = (
+                0.3
+                + 0.20 * shock[industry_idx[i], t_idx]
+                + rng.normal(0, 0.15)
             )
             rows.append(
                 {
@@ -104,7 +112,7 @@ def make_panel(
                     "policy": policy,
                     "cf_soe": round(float(cf * soe[i]), 6),
                     "peer_leverage": round(float(peer_leverage), 6),
-                    "peer_leverage2": round(float(peer_leverage + rng.normal(0, 0.03)), 6),
+                    "peer_leverage2": round(float(peer_leverage2), 6),
                     "weak_iv": round(float(rng.normal(0, 1)), 6),
                     "cf_measured": round(float(cf + rng.normal(0, 0.05)), 6),
                 }
@@ -184,12 +192,16 @@ def make_cross_section(n: int = 800, seed: int = 20261202) -> pd.DataFrame:
 def make_rd(n: int = 1500, seed: int = 20261203, bunching: int = 0) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     score = rng.uniform(-1, 1, n)
+    manipulated = np.zeros(n, dtype=bool)
     if bunching:
         idx = rng.choice(n, size=bunching, replace=False)
-        score[idx] = rng.uniform(0.003, 0.03, bunching)
+        score[idx] = rng.uniform(0.003, 0.05, bunching)
+        manipulated[idx] = True
     d = (score >= 0).astype(int)
     covariate = 0.5 + 0.2 * score + rng.normal(0, 0.2, n)
     y = 0.5 + 0.4 * score + 0.15 * d + 0.12 * d * score + rng.normal(0, 0.15, n)
+    # 操纵进处理组的个体系统性更差：跳跃估计被拉低，这才是堆积的后果
+    y[manipulated] -= 0.35
     return pd.DataFrame(
         {
             "unit_id": [f"R{i:04d}" for i in range(n)],
@@ -237,6 +249,27 @@ def make_staggered(n_firms: int = 250, seed: int = 20261204) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def make_truncated(n: int = 2000, seed: int = 20261205) -> pd.DataFrame:
+    """截断样本：y* 只有大于阈值才被观测（选择在结果变量上）。
+
+    用来考「样本截断 → OLS 斜率向零衰减」的判断。
+    真实斜率 1.5 已知，截断样本上的 OLS 斜率会明显小于 1.5。
+    """
+    rng = np.random.default_rng(seed)
+    x1 = rng.normal(0, 1, n)
+    x2 = rng.normal(0, 1, n)
+    y_star = 1.0 + 1.5 * x1 - 0.6 * x2 + rng.normal(0, 1, n)
+    keep = y_star > 1.2
+    return pd.DataFrame(
+        {
+            "unit_id": [f"T{i:04d}" for i in range(int(keep.sum()))],
+            "x1": np.round(x1[keep], 6),
+            "x2": np.round(x2[keep], 6),
+            "y": np.round(y_star[keep], 6),
+        }
+    )
+
+
 def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -264,6 +297,14 @@ def main() -> None:
     fin[["firm_id", "year", "roa", "leverage", "investment"]].to_csv(
         DATA_DIR / "firm_fin.csv", index=False
     )
+
+    # ---- 100 题扩展数据 ----
+    make_panel(ar=0.55).to_csv(DATA_DIR / "panel_ar.csv", index=False)
+
+    make_truncated().to_csv(DATA_DIR / "truncated.csv", index=False)
+
+    did_missing = panel[~((panel["treat"] == 1) & (panel["post"] == 0))]
+    did_missing.to_csv(DATA_DIR / "did_missing_cell.csv", index=False)
 
     print(f"数据已写入 {DATA_DIR}")
     for path in sorted(DATA_DIR.glob("*.csv")):

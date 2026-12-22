@@ -521,6 +521,15 @@ class Toolbox:
         return {"preview": result}
 
     def _tool_submit_answer(self, args: dict) -> dict:
+        # 参数解析失败时（JSON 破损）LLM 客户端会把原文塞进 _raw：
+        # 这里抢救一次，尽量把 answer/values 等字段还原出来。
+        if "_raw" in args and isinstance(args.get("_raw"), str):
+            try:
+                parsed = json.loads(args["_raw"])
+                if isinstance(parsed, dict):
+                    args = {**parsed, **{k: v for k, v in args.items() if k != "_raw"}}
+            except Exception:
+                pass
         return {
             "submitted": True,
             "answer": str(args.get("answer", "")),

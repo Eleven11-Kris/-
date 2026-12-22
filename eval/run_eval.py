@@ -129,7 +129,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.method in {"code", "all"}:
         print(f"\n=== code interpreter ({args.code_provider}) ===")
         save(
-            run_code(questions, args.code_provider, args.code_model, max(2, args.max_steps - 5)),
+            run_code(questions, args.code_provider, args.code_model, max(5, args.max_steps - 3)),
             f"code_{args.code_provider}",
         )
     return 0

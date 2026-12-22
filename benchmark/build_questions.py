@@ -1071,7 +1071,7 @@ def build() -> list[dict]:
 
     add(
         "q50", "解释", "交互边际效应", "medium", "medium", "panel.csv",
-        "沿用 investment ~ cf + soe + cf×soe。分别报告 soe=1 与 soe=0 时 cf 的边际效应，并说明两者差异。",
+        "用 OLS（HC1）估计 investment ~ cf + soe + cf×soe。分别报告 soe=1 与 soe=0 时 cf 的边际效应，并说明两者差异。",
         {"me_soe": "soe=1 的边际效应", "me_non_soe": "soe=0 的边际效应"},
         [
             _crit("me_soe", "SOE 边际效应", panel_inter.params["cf"] + panel_inter.params["cf_soe"], 0.01, 35),
@@ -1081,6 +1081,11 @@ def build() -> list[dict]:
         ],
     )
 
+    # 扩展 50 题（q51–q100）：坑点 + 创新点，见 extra_questions.py
+    # 延迟导入避免循环依赖：extra_questions 复用本文件的参考实现与 rubric 工具。
+    from benchmark.extra_questions import build_extra
+
+    QUESTIONS.extend(build_extra())
     return QUESTIONS
 
 

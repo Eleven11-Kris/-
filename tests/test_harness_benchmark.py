@@ -33,13 +33,23 @@ def _usage() -> Usage:
     return Usage(prompt_tokens=10, completion_tokens=5, total_tokens=15)
 
 
-def test_benchmark_has_50_questions_and_data():
+def test_benchmark_has_100_questions_and_data():
     questions = load_questions()
-    assert len(questions) == 50
-    assert len({q["id"] for q in questions}) == 50
+    assert len(questions) == 100
+    assert len({q["id"] for q in questions}) == 100
     for q in questions:
         assert (DATA / q["data"]).exists(), q["data"]
         assert q["rubric"]["criteria"], q["id"]
+
+
+def test_question_tools_within_harness_capabilities():
+    """每道标注 tools 的题，其所需工具必须都在 harness 工具箱里——保证可解。"""
+    from harness.tools import Toolbox
+
+    available = {spec["function"]["name"] for spec in Toolbox(DATA / "panel.csv").tool_specs()}
+    for q in load_questions():
+        for tool in q.get("tools") or []:
+            assert tool in available, (q["id"], tool)
 
 
 def test_gold_answers_score_full_marks():

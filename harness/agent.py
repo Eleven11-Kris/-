@@ -25,8 +25,10 @@ SYSTEM_PROMPT = """你是金融计量学的研究助手。你的任务不是写�
 2. 先看数据结构，再决定模型；面板数据要说明个体、时间、固定效应与标准误层级。
 3. 估计后检查诊断：弱工具、过度识别、平行趋势、共线性、异方差、固定效应吸收。
 4. 如果题目有陷阱（例如不随时间变化的变量放进 FE），要在 diagnostics 里明确指出。
-5. 最终必须调用 submit_answer，values 的键必须与题目给出的 answer_keys 完全一致。
-6. answer / method / diagnostics / interpretation 用中文写；数值保留合理精度。
+5. 严格按题目指定的变量、模型与设定执行：不要自行更换因变量、工具变量、窗口或基期；
+   题目没有明确指定的细节才用你的判断，并在 answer 里说明你做的假设。
+6. 最终必须调用 submit_answer，values 的键必须与题目给出的 answer_keys 完全一致。
+7. answer / method / diagnostics / interpretation 用中文写；数值保留合理精度。
 
 不要输出 markdown 表格作为最终答案；最终答案只通过 submit_answer 提交。"""
 
@@ -118,6 +120,18 @@ class Agent:
             if parsed is not None:
                 result.trace.append({"step": result.steps, "assistant": response.content, "final": parsed})
                 return parsed
+            if result.steps >= self.max_steps - 1:
+                # 兜底：最后一步还没走 submit_answer，就把模型的文字当最终答案，
+                # 概念题的要点都能在文字里被评分器检索到，好过整题 0 分。
+                fallback = {
+                    "answer": response.content or "（无答案）",
+                    "values": {},
+                    "method": "",
+                    "diagnostics": [],
+                    "interpretation": response.content or "",
+                }
+                result.trace.append({"step": result.steps, "assistant": response.content, "final": fallback, "salvaged": True})
+                return fallback
             messages.append({"role": "assistant", "content": response.content or "（空）"})
             messages.append(
                 {
@@ -215,6 +229,13 @@ class Agent:
     def _user_prompt(self, question: dict, profile: dict) -> str:
         columns = [c["name"] for c in profile.get("columns", [])]
         files = question.get("data_files") or [question.get("data", "")]
+        answer_keys = question.get("answer_keys") or {}
+        if answer_keys:
+            key_block = f"answer_keys（values 里必须使用这些键）：\n{json.dumps(answer_keys, ensure_ascii=False, indent=2)}"
+            tool_hint = "请先调用 profile_data 查看数据，再按需调用 describe / planner / precheck / estimate / iv / did / event_study / rd / merge_preview。完成后调用 submit_answer。"
+        else:
+            key_block = "本题没有 answer_keys：这是纯概念/判断题，不要调用任何计算工具。"
+            tool_hint = "直接基于计量学知识调用 submit_answer 作答，answer 与 interpretation 用中文把要点写全。"
         return f"""数据文件：{files}
 数据规模：{profile.get("shape")}
 列名：{columns}
@@ -223,11 +244,9 @@ class Agent:
 题目：
 {question.get("question", "")}
 
-answer_keys（values 里必须使用这些键）：
-{json.dumps(question.get("answer_keys") or {}, ensure_ascii=False, indent=2)}
+{key_block}
 
-请先调用 profile_data 查看数据，再按需调用 describe / planner / precheck / estimate / iv / did / event_study / rd / merge_preview。
-完成后调用 submit_answer。"""
+{tool_hint}"""
 
 
 def _parse_final(text: str) -> dict | None:

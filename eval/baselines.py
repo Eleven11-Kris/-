@@ -40,6 +40,27 @@ def extract_json(text: str) -> dict | None:
     return None
 
 
+def extract_code_block(text: str) -> str | None:
+    """从 ```python ... ``` 围栏里提取代码。
+
+    弱模型（如 glm-4-flash）经常无视 JSON 协议、直接输出代码块；
+    真实的代码解释器应该容忍这种输出，把代码块拿去执行，而不是判 0 分。
+    """
+    import re
+
+    raw = text or ""
+    for fence in ("```python", "```"):
+        start = raw.find(fence)
+        if start >= 0:
+            body = raw[start + len(fence):]
+            end = body.find("```")
+            if end > 0:
+                code = body[:end].strip()
+                if code:
+                    return code
+    return None
+
+
 def _answer_from(obj: dict | None) -> dict | None:
     if not obj:
         return None
@@ -82,6 +103,7 @@ answer_keys（values 的键必须一致）：
 {json.dumps(question.get('answer_keys') or {}, ensure_ascii=False, indent=2)}
 
 只输出一个 JSON 对象，字段为 answer、values、method、diagnostics、interpretation。
+answer、method、diagnostics、interpretation 必须用中文书写。
 数值必须给出你认为最合理的估计；不确定也要给，不要留空。"""
         response = client.chat(
             [
@@ -113,11 +135,22 @@ CODE_SYSTEM = """你是金融计量分析助手。你可以写 Python 代码在�
 数据文件固定为当前目录下的 data.csv。
 禁止联网、禁止读取其他文件。
 
-每一步只输出一个 JSON：
+重要执行规则：
+1. 你的 code 会被**直接当作 Python 脚本执行**（等价于 python script.py）。
+   因此 code 里只能写 Python 语句，绝对不要写 `python`、`pip`、`bash` 这类 shell 命令，
+   不要写 ``` 代码块标记，不要用 input()。
+2. 如果执行失败（STDERR 非空或 ok=false），必须根据报错**重写代码再试一次**，
+   绝不允许把报错信息直接当成最终答案。
+3. 代码必须把关键结果 print 出来。
+
+每一步只输出一个 JSON（不要输出任何其他文字）：
 - 继续分析：{"action":"run","code":"python 代码"}
 - 最终作答：{"action":"final","answer":"...","values":{...},"method":"...","diagnostics":[...],"interpretation":"..."}
 
-代码必须把关键结果 print 出来；不要用 input()；不要画图。"""
+final 里的 answer / method / diagnostics / interpretation 必须用中文书写。
+
+示例（正确写法）：
+{"action":"run","code":"import pandas as pd\\ndf = pd.read_csv('data.csv')\\nprint(df.shape)"}"""
 
 
 def code_interpreter_answer(
@@ -131,24 +164,34 @@ def code_interpreter_answer(
     usage = Usage()
     trace: list[dict] = []
     files = question.get("data_files") or [question["data"]]
+    concept_only = not (question.get("answer_keys") or {})
     with tempfile.TemporaryDirectory(prefix="fin_code_baseline_") as tmp:
         workdir = Path(tmp)
         for name in files:
             shutil.copy(data_dir / name, workdir / name)
         shutil.copy(data_dir / question["data"], workdir / "data.csv")
-        messages = [
-            {"role": "system", "content": CODE_SYSTEM},
-            {
-                "role": "user",
-                "content": f"""当前目录文件：{', '.join(['data.csv', *files])}
+
+        if concept_only:
+            user_prompt = f"""当前目录文件：{', '.join(['data.csv', *files])}
+
+题目：{question['question']}
+
+本题是纯概念/判断题（没有 answer_keys）。不需要写代码、不需要读数据。
+请直接输出最终 JSON：
+{{"action":"final","answer":"...","values":{{}},"method":"...","diagnostics":[],"interpretation":"..."}}
+answer 与 interpretation 用中文把要点写全。"""
+        else:
+            user_prompt = f"""当前目录文件：{', '.join(['data.csv', *files])}
 
 题目：{question['question']}
 
 answer_keys（values 的键必须一致）：
 {json.dumps(question.get('answer_keys') or {}, ensure_ascii=False, indent=2)}
 
-先写代码查看数据并完成计算；拿到输出后再提交最终 JSON。""",
-            },
+先写代码查看数据并完成计算；拿到输出后再提交最终 JSON。"""
+        messages = [
+            {"role": "system", "content": CODE_SYSTEM},
+            {"role": "user", "content": user_prompt},
         ]
         try:
             for _ in range(max_steps):
@@ -164,6 +207,23 @@ answer_keys（values 的键必须一致）：
                         "trace": trace,
                         "error": None if answer else "final 缺少 values/answer",
                     }
+                # 概念题不需要代码：任何非 final 输出都催一次直接作答
+                if concept_only:
+                    messages.append({"role": "assistant", "content": response.content or ""})
+                    messages.append(
+                        {
+                            "role": "user",
+                            "content": "本题不需要写代码。请立即输出 final JSON，answer 与 interpretation 用中文把要点写全。",
+                        }
+                    )
+                    continue
+                # 回退：模型不输出 JSON、直接给了 ```python 代码块 → 提取并执行
+                code = None
+                if not (obj and obj.get("action") == "run" and obj.get("code")):
+                    code = extract_code_block(response.content)
+                if code:
+                    obj = {"action": "run", "code": code}
+                    trace.append({"code_block_fallback": True})
                 if not obj or obj.get("action") != "run" or not obj.get("code"):
                     messages.append({"role": "assistant", "content": response.content or ""})
                     messages.append(
@@ -198,6 +258,44 @@ answer_keys（values 的键必须一致）：
             response = client.chat(messages)
             usage.add(response.usage)
             answer = _answer_from(extract_json(response.content))
+            if answer is None and not concept_only:
+                # 收口回复仍是代码：执行它，再要求一次最终答案
+                closing_obj = extract_json(response.content) or {}
+                closing_code = extract_code_block(response.content) or closing_obj.get("code")
+                if closing_code:
+                    result = sandbox.run_script(str(closing_code), workdir, timeout=timeout)
+                    trace.append(
+                        {
+                            "code": str(closing_code)[:3000],
+                            "ok": result.ok,
+                            "stdout": result.stdout[-4000:],
+                            "stderr": result.stderr[-2000:],
+                        }
+                    )
+                    messages.append({"role": "assistant", "content": response.content})
+                    messages.append(
+                        {
+                            "role": "user",
+                            "content": "执行结果：\nSTDOUT:\n"
+                            + result.stdout[-6000:]
+                            + "\nSTDERR:\n"
+                            + result.stderr[-2000:]
+                            + "\n现在只输出 final JSON，不要输出代码。",
+                        }
+                    )
+                    response = client.chat(messages)
+                    usage.add(response.usage)
+                    answer = _answer_from(extract_json(response.content))
+            if answer is None and (response.content or "").strip():
+                # 兜底：把最后一段文字当成答案（概念题要点在文字里可被评分器检索到）
+                answer = {
+                    "answer": response.content,
+                    "values": {},
+                    "method": "",
+                    "diagnostics": [],
+                    "interpretation": response.content,
+                }
+                trace.append({"salvaged": True})
             trace.append({"final_forced": response.content[:2000]})
             return {
                 "answer": answer,
