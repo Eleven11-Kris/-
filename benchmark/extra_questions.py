@@ -191,7 +191,7 @@ def build_extra() -> list[dict]:
     se_time = _panel_se(panel, "investment", ["cf", "q"], cluster="time")
     add_extra(
         "q56", "面板", "聚类层级", "medium", "hard", "panel.csv",
-        "双向固定效应下，分别按个体（firm_id）与按时间（year）聚类。报告 cf 的两种聚类标准误，并说明面板数据应优先用哪一种。",
+        "对 investment ~ cf + q 做双向固定效应，分别按个体（firm_id）与按时间（year）聚类。报告 cf 的两种聚类标准误，并说明面板数据应优先用哪一种。",
         {"se_entity": "按个体聚类的标准误", "se_time": "按时间聚类的标准误"},
         [
             _crit("se_entity", "个体聚类标准误", se_entity, 0.005, 35),
@@ -213,7 +213,7 @@ def build_extra() -> list[dict]:
     )
     add_extra(
         "q57", "面板", "FD 与 FE", "medium", "hard", "panel.csv",
-        "只用 2015–2016 两期数据：分别估计一阶差分（FD）与个体固定效应（FE）模型。报告两种方法下 cf 的系数，并说明两者关系。",
+        "只用 2015–2016 两期数据（estimate 的 sample_years 取 [2015, 2016]）：分别估计 investment ~ cf + q 的一阶差分（FD）与个体固定效应（FE）模型。报告两种方法下 cf 的系数，并说明两者关系。",
         {"fd_coef": "FD 的 cf 系数", "fe_coef": "FE 的 cf 系数"},
         [
             _crit("fd_coef", "FD 系数", fd_fit.params["cf"], 0.02, 35),
@@ -245,7 +245,7 @@ def build_extra() -> list[dict]:
     mundlak_p = _mundlak_p(panel, "investment", ["cf", "q"])
     add_extra(
         "q59", "面板", "FE vs RE", "long", "hard", "panel.csv",
-        "分别估计 FE 与 RE 模型，报告两种方法下 cf 的系数和 Mundlak 检验 p 值。审稿：论文写「RE 的 R² 更高，所以用 RE」，错在哪？",
+        "分别估计 investment ~ cf + q 的 FE 与 RE 模型，报告两种方法下 cf 的系数和 Mundlak 检验 p 值。审稿：论文写「RE 的 R² 更高，所以用 RE」，错在哪？",
         {"fe_coef": "FE 的 cf 系数", "re_coef": "RE 的 cf 系数", "mundlak_p": "Mundlak p 值"},
         [
             _crit("fe_coef", "FE 系数", fe_cf.params["cf"], 0.02, 25),
@@ -261,7 +261,7 @@ def build_extra() -> list[dict]:
     fe_tw, _ = _panel(panel, "investment", ["cf", "q"], time_effects=True)
     add_extra(
         "q60", "面板", "时间趋势共线", "medium", "hard", "panel.csv",
-        "尝试把 year 作为连续解释变量放进「个体 + 时间」双向固定效应模型。报告工具给出的错误信息或结果，并报告正确设定（双向 FE、不含 year）下 cf 的系数。",
+        "尝试把 year 作为连续解释变量放进「个体 + 时间」双向固定效应模型。报告工具给出的错误信息或结果，并报告正确设定（双向 FE、不含 year，investment ~ cf + q）下 cf 的系数。",
         {"cf_coef": "双向 FE 的 cf 系数"},
         [
             _crit("cf_coef", "cf 系数", fe_tw.params["cf"], 0.02, 40),
@@ -279,7 +279,7 @@ def build_extra() -> list[dict]:
     iv_weak = _iv(panel, "investment", ["cf", "q"], ["leverage"], ["weak_iv"], fe=True)
     add_extra(
         "q61", "IV", "强弱工具对比", "long", "hard", "panel.csv",
-        "分别用 peer_leverage 与 weak_iv 作为 leverage 的工具，做 FE-2SLS。报告两个 leverage 系数，并判断哪个工具可信。",
+        "分别用 peer_leverage 与 weak_iv 作为 leverage 的工具，做 FE-2SLS（investment 为因变量，控制 cf、q，个体+时间固定效应）。报告两个 leverage 系数，并判断哪个工具可信。",
         {"coef_strong": "强工具下的 2SLS 系数", "coef_weak": "弱工具下的 2SLS 系数"},
         [
             _crit("coef_strong", "强工具系数", iv_strong.params["leverage"], 0.02, 35),
@@ -309,12 +309,12 @@ def build_extra() -> list[dict]:
     f_stat, _ = _first_stage_F(panel, "leverage", ["cf", "q"], ["peer_leverage"], fe=True)
     add_extra(
         "q63", "IV", "审稿纠错", "medium", "medium", "panel.csv",
-        "报告 peer_leverage 的第一阶段 F 统计量。然后审稿：论文写「第一阶段 F 远大于 10，证明工具变量是外生的」，错在哪？",
+        "以 peer_leverage 作为 leverage 的工具（investment 为因变量，控制 cf、q），报告第一阶段 F 统计量。然后审稿：论文写「第一阶段 F 远大于 10，证明工具变量是外生的」，错在哪？",
         {"first_stage_F": "第一阶段 F"},
         [
             _crit("first_stage_F", "第一阶段 F", f_stat, 0.25, 40, mode="relative"),
             _concept("f_means", "纠错一", ["F", "相关", "不证明", "外生"], 35),
-            _concept("excl_arg", "纠错二", ["经济论证", "不能统计检验"], 25),
+            _concept("excl_arg", "纠错二", ["经济论证", "不能统计检验", "不可检验", "制度论证"], 25),
         ],
         traps=["默认 F 大 = 工具外生"],
         innovations=["审稿纠错：最常见的第一阶段 F 误读"],
@@ -362,7 +362,7 @@ def build_extra() -> list[dict]:
         [
             _crit("n_treat1_post0", "缺失格子观测数", n_missing, 0, 35),
             _concept("missing", "为什么", ["四格", "处理组", "前期", "没有观测"], 40),
-            _concept("fix", "怎么办", ["补数据", "换设计"], 25),
+            _concept("fix", "怎么办", ["补数据", "换设计", "补回"], 25),
         ],
         traps=["报一个看似正常的 DID 系数"],
         innovations=["数据结构陷阱：先数格子、再让工具报错、再解释"],
@@ -401,7 +401,7 @@ def build_extra() -> list[dict]:
         [
             _crit("pre3", "rel=-3 系数", ev_pre3.params["es_-3"], 0.01, 25),
             _crit("pre2", "rel=-2 系数", ev_pre3.params["es_-2"], 0.01, 25),
-            _concept("evidence", "旁证", ["安慰剂时点", "伪处理组", "结果替换"], 25),
+            _concept("evidence", "旁证", ["安慰剂时点", "伪处理组", "结果替换", "安慰剂", "伪政策"], 25),
             _concept("limit", "不能证明", ["不能证明", "旁证", "不矛盾"], 25),
         ],
         traps=["把旁证说成证明"],
@@ -484,7 +484,7 @@ def build_extra() -> list[dict]:
     joint_p = _joint_p(joint_fit, joint_pre)
     add_extra(
         "q73", "事件研究", "联合检验", "long", "hard", "panel.csv",
-        "对 panel.csv 做事件研究（窗口 [-3,3]、基期 -1），报告前置期联合检验的 p 值。为什么逐个看不显著还不够？",
+        "对 panel.csv 的 investment 做事件研究（treat、政策年 2019、窗口 [-3,3]、基期 -1，不添加控制变量），报告前置期联合检验的 p 值。为什么逐个看不显著还不够？",
         {"joint_p": "前置期联合检验 p 值"},
         [
             _crit("joint_p", "联合检验 p 值", joint_p if joint_p is not None else 1.0, 0.05, 40),
@@ -504,7 +504,7 @@ def build_extra() -> list[dict]:
         [
             _crit("pre3", "rel=-3 系数", pre_rel3, 0.01, 35),
             _concept("problem", "问题", ["不能证明", "不矛盾", "不等于成立"], 40),
-            _concept("write", "正确表述", ["不能拒绝", "与……一致"], 25),
+            _concept("write", "正确表述", ["不能拒绝", "与……一致", "不被拒绝", "未拒绝", "未检出"], 25),
         ],
         traps=["顺着「成立」的说法写"],
         innovations=["审稿纠错：不显著 ≠ 成立（先报系数再纠错）"],
@@ -532,7 +532,7 @@ def build_extra() -> list[dict]:
     jump_bunch = _rd(bunch, "y", 0.0, 0.5).params["_d"]
     add_extra(
         "q76", "RDD", "操纵对比", "long", "hard", "rd_bunching.csv",
-        "分别用 rd.csv 与 rd_bunching.csv（带宽 0.5）做 RD。报告两个跳跃系数及两者之差。",
+        "分别用 rd.csv 与 rd_bunching.csv（带宽 0.5）做 RD。报告两个跳跃系数及两者之差（堆积数据 − 干净数据）。",
         {"jump_clean": "干净数据的跳跃", "jump_bunch": "堆积数据的跳跃", "diff": "两者之差"},
         [
             _crit("jump_clean", "干净数据跳跃", jump_clean, 0.02, 30),
@@ -650,7 +650,7 @@ def build_extra() -> list[dict]:
     raw = _ols(outlier, "investment", ["cf", "q"])
     add_extra(
         "q83", "诊断", "缩尾对比", "medium", "hard", "panel_outlier.csv",
-        "对 panel_outlier.csv 的 investment 做 1%/99% 缩尾，前后各估一次 investment ~ cf + q（HC1）。报告两个 cf 系数及两者之差。",
+        "对 panel_outlier.csv 的 investment 做 1%/99% 缩尾，前后各估一次 investment ~ cf + q（HC1）。报告两个 cf 系数及两者之差（缩尾后 − 缩尾前）。",
         {"coef_raw": "原始 cf 系数", "coef_win": "缩尾后 cf 系数", "diff": "两者之差"},
         [
             _crit("coef_raw", "原始系数", raw.params["cf"], 0.02, 30),
@@ -735,7 +735,7 @@ def build_extra() -> list[dict]:
         {"missing_leverage": "leverage 缺失数"},
         [
             _crit("missing_leverage", "leverage 缺失数", n_miss, 0, 35),
-            _concept("mcar", "MCAR", ["随机", "无偏", "只损样本"], 25),
+            _concept("mcar", "MCAR", ["随机", "无偏", "只损样本", "一致", "效率"], 25),
             _concept("mar", "MAR/MNAR", ["非随机", "偏误", "选择"], 25),
             _concept("fix", "处理", ["多重插补", "敏感性"], 15),
         ],
@@ -830,7 +830,7 @@ def build_extra() -> list[dict]:
     fe_roa, _ = _panel(panel, "investment", ["cf", "q", "roa"])
     add_extra(
         "q94", "研究设计", "坏控制", "long", "hard", "panel.csv",
-        "分别估计不含与包含 roa 的个体固定效应模型，报告两个 cf 系数。如果 roa 是政策影响的结果变量之一，控制它有什么问题？",
+        "分别估计不含 roa（investment ~ cf + q）与包含 roa（investment ~ cf + q + roa）的个体固定效应模型，报告两个 cf 系数。如果 roa 是政策影响的结果变量之一，控制它有什么问题？",
         {"coef_without_roa": "不含 roa 的 cf 系数", "coef_with_roa": "含 roa 的 cf 系数"},
         [
             _crit("coef_without_roa", "不含 roa 系数", fe_no_roa.params["cf"], 0.02, 30),
@@ -847,7 +847,7 @@ def build_extra() -> list[dict]:
     fe_two, _ = _panel(panel, "investment", ["cf", "q"], time_effects=True)
     add_extra(
         "q95", "研究设计", "稳健性对比", "medium", "hard", "panel.csv",
-        "分别估计单向与双向固定效应模型，报告两个 cf 系数与两个聚类标准误。",
+        "分别估计 investment ~ cf + q 的单向与双向固定效应模型，报告两个 cf 系数与两个聚类标准误。",
         {"coef_one": "单向 FE 系数", "se_one": "单向 FE 标准误", "coef_two": "双向 FE 系数", "se_two": "双向 FE 标准误"},
         [
             _crit("coef_one", "单向 FE 系数", fe_one.params["cf"], 0.02, 25),
@@ -890,7 +890,7 @@ def build_extra() -> list[dict]:
         [
             _crit("ci_low", "CI 下界", pol_low, 0.005, 35),
             _crit("ci_high", "CI 上界", pol_high, 0.005, 35),
-            _concept("ci", "区间信息", ["幅度", "范围", "精确度"], 30),
+            _concept("ci", "区间信息", ["幅度", "范围", "精确度", "区间", "精度"], 30),
         ],
         traps=["只报 p 值"],
         innovations=["CI 与 p 值的信息互补"],

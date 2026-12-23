@@ -32,6 +32,14 @@ SYSTEM_PROMPT = """你是金融计量学的研究助手。你的任务不是写�
 8. submit_answer 里 answer 与 interpretation 各不超过 100 字、diagnostics 每条不超过 30 字，
    values 只放数值——不要大段复述结果，过长会导致参数被截断而交白卷。
 9. 跨文件题目先调用 load_dataset 切换数据文件，再用相应工具。
+10. 工具变量题：「X 的工具变量」意味着 X 是内生变量（endog），其余控制变量放 exog；
+    并沿用题目引用的前题设定（y、控制变量、个体/时间固定效应、聚类层级），不自行更换。
+11. 控制变量只用题目出现的变量，不额外添加；题目指定的固定效应层级与聚类口径逐字执行；
+    只取部分年份的题用 estimate 的 sample_years 参数筛选样本。
+12. 交错处理 DID：点名「负权重/坏比较（已处理组当对照）」，并给出替代估计量（Callaway-Sant'Anna、组别-时期）。
+13. 判断与边界用教科书术语明确表述：无偏性（「不影响无偏性」）、因果（「不能证明因果」）、
+    外推（「不能外推；卢卡斯批判：政策改变行为与环境」）、数据不允许时给方案（「补数据/换设计」）、
+    缺失处理（「多重插补/敏感性分析」）；「两者之差」按题目方向（后−前）计算并核对符号。
 
 不要输出 markdown 表格作为最终答案；最终答案只通过 submit_answer 提交。"""
 
@@ -68,7 +76,7 @@ class Agent:
         client: LLMClient,
         toolbox: Toolbox,
         *,
-        max_steps: int = 10,
+        max_steps: int = 12,
         protocol: str = "tools",
         verbose: bool = False,
     ):

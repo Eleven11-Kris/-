@@ -111,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--code-model", default=None)
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--question", default=None)
-    parser.add_argument("--max-steps", type=int, default=10)
+    parser.add_argument("--max-steps", type=int, default=12)
     parser.add_argument("--protocol", choices=["tools", "json"], default="tools")
     args = parser.parse_args(argv)
 

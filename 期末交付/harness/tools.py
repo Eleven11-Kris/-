@@ -191,7 +191,8 @@ TOOL_SPECS = [
     ),
     _fn(
         "estimate",
-        "执行 OLS / 混合面板 / 固定效应 / 随机效应估计，返回系数、标准误、p 值与诊断。",
+        "执行 OLS / 混合面板 / 固定效应 / 随机效应估计，返回系数、标准误、p 值与诊断。"
+        "可选 sample_years：只保留时间列落在这些年份的样本（如「只用 2015–2016 两期」的题）。",
         {
             "y": {"type": "string"},
             "x": {"type": "array", "items": {"type": "string"}},
@@ -202,6 +203,7 @@ TOOL_SPECS = [
             "time_effects": {"type": "boolean"},
             "se": {"type": "string", "enum": ["nonrobust", "robust", "cluster"]},
             "cluster": {"type": "string"},
+            "sample_years": {"type": "array", "items": {"type": "number"}},
         },
         ["y", "x", "model"],
     ),
@@ -398,6 +400,7 @@ class Toolbox:
             raise ValueError(f"文件不存在：{name}")
         self._df = pd.read_csv(path)
         self.data_path = path
+        self._cache.clear()  # 数据集变了，按「工具+参数」键的缓存全部失效
         return {
             "file": name,
             "shape": [int(self._df.shape[0]), int(self._df.shape[1])],
@@ -446,8 +449,17 @@ class Toolbox:
         return {"items": [i.model_dump() for i in items], "summary": precheck.summary(items)}
 
     def _tool_estimate(self, args: dict) -> dict:
+        frame = self._sample_frame(args)
         spec = self._spec(args)
-        return {"result": _compact_result(registry.estimate(self.df, spec))}
+        return {"result": _compact_result(registry.estimate(frame, spec))}
+
+    def _sample_frame(self, args: dict) -> pd.DataFrame:
+        years = args.get("sample_years")
+        time = args.get("time")
+        if years and time:
+            keep = [float(y) for y in years]
+            return self.df[self.df[time].astype(float).isin(keep)]
+        return self.df
 
     def _tool_iv(self, args: dict) -> dict:
         spec = self._spec(

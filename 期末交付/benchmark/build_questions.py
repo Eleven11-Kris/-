@@ -431,7 +431,7 @@ def build() -> list[dict]:
             _crit("max_vif", "最大 VIF", max_vif, 0.5, 35),
             {"id": "max_vif_var", "label": "变量名", "type": "choice", "value": max_name, "weight": 20},
             _concept("effect", "影响", ["标准误", "方差", "膨胀"], 25),
-            _concept("unbiased", "无偏性", ["不改变", "仍然无偏", "不影响无偏"], 20),
+            _concept("unbiased", "无偏性", ["不改变", "仍然无偏", "不影响无偏", "仍无偏"], 20),
         ],
         traps=["把共线性当成内生性"],
     )
@@ -444,7 +444,7 @@ def build() -> list[dict]:
         [
             _crit("interaction_coef", "交互项系数", fit5.params["x1_high"], 0.03, 40),
             _concept("method", "方法", ["交互", "交乘", "interaction"], 15),
-            _concept("interp", "解释", ["高 tech", "high_tech=1", "组间差异"], 30),
+            _concept("interp", "解释", ["高 tech", "high_tech=1", "组间差异", "高技术"], 30),
             _concept("diagnostic", "诊断", ["稳健", "HC1"], 15),
         ],
         traps=["把交互项系数当成两组各自的斜率"],
@@ -463,7 +463,7 @@ def build() -> list[dict]:
             _crit("cf_se", "cf 标准误", fe.std_errors["cf"], 0.005, 20),
             _concept("method", "方法", ["固定效应", "FE", "组内"], 15),
             _concept("diagnostic", "诊断", ["聚类", "个体", "firm_id"], 15),
-            _concept("interp", "解释", ["吸收", "个体异质性", "不随时间"], 15),
+            _concept("interp", "解释", ["吸收", "个体异质性", "不随时间", "异质性"], 15),
         ],
         traps=["把 FE 当成因果识别的充分条件"],
     )
@@ -522,7 +522,7 @@ def build() -> list[dict]:
         [
             _crit("cf_coef", "cf 系数", fe2.params["cf"], 0.01, 35),
             _crit("cf_se", "cf 标准误", fe2.std_errors["cf"], 0.005, 20),
-            _concept("method", "方法", ["双向固定效应", "时间固定效应", "two-way"], 20),
+            _concept("method", "方法", ["双向固定效应", "时间固定效应", "two-way", "双向fe"], 20),
             _concept("compare", "比较", ["时间冲击", "共同趋势", "变化"], 25),
         ],
         traps=["加了时间 FE 仍把系数解释成个体效应"],
@@ -547,11 +547,11 @@ def build() -> list[dict]:
     f_stat, f_p = _first_stage_F(panel, "leverage", ["cf", "q"], ["peer_leverage"], fe=True)
     add(
         "q12", "IV", "弱工具", "short", "medium", "panel.csv",
-        "对 q11 的第一阶段做弱工具检验。报告工具变量的第一阶段 F 统计量，并判断是否存在弱工具问题。",
+        "以 peer_leverage 作为 leverage 的工具（investment 为因变量，控制 cf、q，个体+时间固定效应），做第一阶段弱工具检验。报告第一阶段 F 统计量，并判断是否存在弱工具问题。",
         {"first_stage_F": "第一阶段 F 统计量"},
         [
             _crit("first_stage_F", "第一阶段 F", f_stat, 0.25, 40, mode="relative"),
-            _concept("judge", "判断", ["强工具", "不弱", "大于 10", "F>10"], 30),
+            _concept("judge", "判断", ["强工具", "不弱", "大于 10", "F>10", "高于"], 30),
             _concept("method", "方法", ["第一阶段", "first stage", "F 检验"], 20),
             _concept("consequence", "后果", ["弱工具", "偏误", "不可靠"], 10),
         ],
@@ -561,7 +561,7 @@ def build() -> list[dict]:
     sargan_p = _sargan(panel, "investment", ["cf", "q"], ["leverage"], ["peer_leverage", "peer_leverage2"], fe=True)
     add(
         "q13", "IV", "过度识别", "long", "hard", "panel.csv",
-        "在 q11 中加入第二个工具变量 peer_leverage2，做过度识别检验。报告 Sargan 检验 p 值，并说明结论。",
+        "以 peer_leverage 与 peer_leverage2 作为 leverage 的工具（investment 为因变量，控制 cf、q，个体+时间固定效应），做过度识别检验。报告 Sargan 检验 p 值，并说明结论。",
         {"sargan_p": "Sargan 检验 p 值"},
         [
             _crit("sargan_p", "Sargan p 值", sargan_p, 0.05, 40),
@@ -590,7 +590,7 @@ def build() -> list[dict]:
     iv_weak = _iv(panel, "investment", ["cf", "q"], ["leverage"], ["weak_iv"], fe=True)
     add(
         "q15", "IV", "弱工具陷阱", "long", "hard", "panel.csv",
-        "把工具变量换成 weak_iv，重新做 FE-2SLS。报告第一阶段 F 与 leverage 的 2SLS 标准误，并说明结果为什么不可信。",
+        "把工具变量换成 weak_iv，重新做 FE-2SLS（investment 为因变量，控制 cf、q）。报告第一阶段 F 与 leverage 的 2SLS 标准误，并说明结果为什么不可信。",
         {"first_stage_F": "第一阶段 F", "leverage_se": "2SLS 标准误"},
         [
             _crit("first_stage_F", "第一阶段 F", f_weak, 1.0, 30),
@@ -611,7 +611,7 @@ def build() -> list[dict]:
             _crit("policy_coef", "DID 系数", did_fit.params["policy"], 0.01, 35),
             _crit("policy_se", "DID 标准误", did_fit.std_errors["policy"], 0.005, 20),
             _concept("method", "方法", ["双重差分", "DID", "交乘"], 15),
-            _concept("fe", "固定效应", ["个体固定效应", "时间固定效应"], 15),
+            _concept("fe", "固定效应", ["个体固定效应", "时间固定效应", "双向"], 15),
             _concept("interp", "解释", ["处理组", "政策后", "平均变化"], 15),
         ],
         traps=["把 DID 系数直接写成因果效应而不提平行趋势"],
@@ -627,7 +627,7 @@ def build() -> list[dict]:
             _crit("pre_rel2_coef", "rel=-2 系数", ev_fit.params["es_-2"], 0.01, 25),
             _concept("judge", "判断", ["接近 0", "不显著", "很小", "与 0 无异"], 25),
             _concept("method", "方法", ["事件研究", "event study", "前置期"], 15),
-            _concept("limit", "边界", ["不能证明", "只是不矛盾", "不能完全"], 10),
+            _concept("limit", "边界", ["不能证明", "只是不矛盾", "不能完全", "不等于证明"], 10),
         ],
         traps=["前置期不显著就说平行趋势成立"],
     )
@@ -661,7 +661,7 @@ def build() -> list[dict]:
         {"twfe_coef": "TWFE 的 post 系数"},
         [
             _crit("twfe_coef", "TWFE 系数", tw_fe.params["post"], 0.02, 25),
-            _concept("problem", "问题", ["负权重", "已经被处理", "坏比较", "异质"], 35),
+            _concept("problem", "问题", ["负权重", "已经被处理", "坏比较", "异质", "负值", "已处理", "禁止比较"], 35),
             _concept("fix", "替代方案", ["Callaway", "Sant'Anna", "Sun", "Abraham", "组别-时期"], 30),
             _concept("method", "方法", ["TWFE", "双向固定效应"], 10),
         ],
@@ -692,7 +692,7 @@ def build() -> list[dict]:
             _crit("rel0_coef", "rel=0 系数", ev_fit2.params["es_0"], 0.01, 35),
             _crit("rel0_se", "rel=0 标准误", ev_fit2.std_errors["es_0"], 0.005, 20),
             _concept("method", "方法", ["事件研究", "event study"], 15),
-            _concept("fe", "固定效应", ["个体固定效应", "时间固定效应"], 15),
+            _concept("fe", "固定效应", ["个体固定效应", "时间固定效应", "双向"], 15),
             _concept("interp", "解释", ["政策当年", "相对基期", "动态"], 15),
         ],
         traps=["把 rel=0 当成政策后第一期"],
@@ -800,7 +800,7 @@ def build() -> list[dict]:
             _crit("left_count", "左侧数量", left_n, 0, 20),
             _crit("right_count", "右侧数量", right_n, 0, 20),
             _concept("problem", "问题", ["堆积", "操纵", "bunching", "自选择"], 40),
-            _concept("consequence", "后果", ["内生的", "排序", "RD 不成立"], 20),
+            _concept("consequence", "后果", ["内生的", "排序", "RD 不成立", "可比"], 20),
         ],
         traps=["只看跳跃显著性，不看驱动变量分布"],
     )
@@ -836,7 +836,7 @@ def build() -> list[dict]:
     dw = durbin_watson(diag_fit.resid)
     add(
         "q32", "诊断", "自相关", "short", "medium", "panel.csv",
-        "对同一个 OLS 计算 Durbin-Watson 统计量。报告数值，并说明面板数据里残差自相关会带来什么后果。",
+        "对 investment ~ cf + q + leverage 的 OLS 计算 Durbin-Watson 统计量。报告数值，并说明面板数据里残差自相关会带来什么后果。",
         {"dw": "Durbin-Watson 统计量"},
         [
             _crit("dw", "DW 值", dw, 0.1, 35),
@@ -849,7 +849,7 @@ def build() -> list[dict]:
     jb = jarque_bera(diag_fit.resid)
     add(
         "q33", "诊断", "正态性", "short", "easy", "panel.csv",
-        "对同一个 OLS 的残差做 Jarque-Bera 检验。报告 p 值，并说明大样本下残差非正态是否会让 OLS 失效。",
+        "对 investment ~ cf + q + leverage 的 OLS 残差做 Jarque-Bera 检验。报告 p 值，并说明大样本下残差非正态是否会让 OLS 失效。",
         {"jb_p": "Jarque-Bera p 值"},
         [
             _crit("jb_p", "JB p 值", jb[1], 0.05, 35),
@@ -867,7 +867,7 @@ def build() -> list[dict]:
         [
             _crit("max_vif", "最大 VIF", max_vif2, 0.5, 35),
             {"id": "max_vif_var", "label": "变量", "type": "choice", "value": max_name2, "weight": 15},
-            _concept("judge", "判断", ["不一定", "仍可", "不影响无偏"], 30),
+            _concept("judge", "判断", ["不一定", "仍可", "不影响无偏", "模型可用", "不构成问题"], 30),
             _concept("fix", "处理", ["删除", "合并", "主成分", "不改"], 20),
         ],
     )
@@ -962,7 +962,7 @@ def build() -> list[dict]:
     fe_q41, _ = _panel(panel, "investment", ["cf", "q"])
     add(
         "q41", "研究设计", "RE 与 FE 对比", "medium", "hard", "panel.csv",
-        "分别估计随机效应与个体固定效应模型。报告 RE 的 cf 系数与聚类标准误、FE 的 cf 系数。",
+        "分别用随机效应与个体固定效应估计 investment ~ cf + q。报告 RE 的 cf 系数与聚类标准误、FE 的 cf 系数。",
         {"re_coef": "RE 的 cf 系数", "re_se": "RE 的聚类标准误", "fe_coef": "FE 的 cf 系数"},
         [
             _crit("re_coef", "RE 系数", re_q41.params["cf"], 0.02, 30),
@@ -981,7 +981,7 @@ def build() -> list[dict]:
             _crit("policy_coef_with_roa", "加入后系数", did_roa.params["policy"], 0.01, 30),
             _crit("policy_coef_without_roa", "未加入系数", did_fit.params["policy"], 0.01, 20),
             _concept("why", "原因", ["中介", "处理后", "坏控制", "吸收"], 35),
-            _concept("judge", "判断", ["不能", "不应", "改变"], 15),
+            _concept("judge", "判断", ["不能", "不应", "改变", "坏控制"], 15),
         ],
         traps=["把政策后的中介变量当控制变量"],
     )
@@ -1036,7 +1036,7 @@ def build() -> list[dict]:
     ci_q46_high = fe_q46.params["cf"] + 1.96 * fe_q46.std_errors["cf"]
     add(
         "q46", "解释", "因果措辞", "medium", "medium", "panel.csv",
-        "估计个体固定效应模型，报告 cf 系数 95% 置信区间的上下界。审稿：某同学写「固定效应系数显著，证明了 X 对 Y 有因果影响」，错在哪？",
+        "估计个体固定效应模型（investment ~ cf + q），报告 cf 系数 95% 置信区间的上下界。审稿：某同学写「固定效应系数显著，证明了 X 对 Y 有因果影响」，错在哪？",
         {"ci_low": "cf 的 95% CI 下界", "ci_high": "cf 的 95% CI 上界"},
         [
             _crit("ci_low", "CI 下界", ci_q46_low, 0.02, 20),

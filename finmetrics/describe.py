@@ -44,6 +44,8 @@ def profile(df: pd.DataFrame, variables: list[str]) -> list[dict]:
                 "p25": round(q1, 4),
                 "p50": round(float(s.median()), 4),
                 "p75": round(q3, 4),
+                "p95": round(float(s.quantile(0.95)), 6),
+                "p99": round(float(s.quantile(0.99)), 6),
                 "max": round(float(s.max()), 4),
                 "skew": round(float(s.skew()), 3) if s.size > 2 else None,
                 "outliers": int(((s < lo) | (s > hi)).sum()),
